@@ -2,6 +2,7 @@ package bip39
 
 import (
 	"bufio"
+	"encoding/json"
 	"os"
 	"strings"
 	"testing"
@@ -59,5 +60,56 @@ func TestValidateVectors(t *testing.T) {
 		if err := Validate(strings.Fields(m)); err == nil {
 			t.Errorf("%q: accepted, want error", m)
 		}
+	}
+}
+
+func TestFinalWordsReference(t *testing.T) {
+	// testdata/lastword.json: brute force with python-mnemonic (scripts/gen_lastword_vectors.py).
+	raw, err := os.ReadFile("../../testdata/lastword.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var v struct {
+		Cases []struct {
+			Words []string `json:"words"`
+			Final []string `json:"final"`
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(raw, &v); err != nil {
+		t.Fatal(err)
+	}
+	if len(v.Cases) < 25 {
+		t.Fatalf("want >= 25 cases, got %d", len(v.Cases))
+	}
+	for _, c := range v.Cases {
+		got, err := FinalWords(c.Words)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Join(got, " ") != strings.Join(c.Final, " ") {
+			t.Fatalf("%d words: got %v, want %v", len(c.Words), got, c.Final)
+		}
+		for _, w := range got {
+			if err := Validate(append(append([]string(nil), c.Words...), w)); err != nil {
+				t.Fatalf("%v + %s: %v", c.Words, w, err)
+			}
+		}
+	}
+}
+
+func TestFinalWordsErrors(t *testing.T) {
+	eleven := strings.Fields("abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon")
+	got, err := FinalWords(eleven)
+	if err != nil || len(got) != 128 || got[0] != "about" || got[127] != "wrap" {
+		t.Fatalf("11 x abandon: %v %v", got, err)
+	}
+	for _, n := range []int{0, 10, 12, 13, 22, 24, 25} {
+		if _, err := FinalWords(make([]string, n)); err == nil {
+			t.Fatalf("%d words: want error", n)
+		}
+	}
+	bad := append(eleven[:10:10], "notaword")
+	if _, err := FinalWords(bad); err == nil {
+		t.Fatal("unknown word: want error")
 	}
 }

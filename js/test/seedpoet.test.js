@@ -98,3 +98,20 @@ test('compact browser data (indices) gives the same poems', () => {
     assert.deepStrictEqual(g2.generate(v.words, SeedPoet.deterministicRNG(v.seed)).format().split('\n'), v.lines);
   }
 });
+
+test('finalWords matches python-mnemonic (testdata/lastword.json)', () => {
+  const lw = JSON.parse(fs.readFileSync(path.join(root, 'testdata', 'lastword.json'), 'utf8'));
+  assert.ok(lw.cases.length >= 25);
+  for (const c of lw.cases) {
+    const got = SeedPoet.finalWords(data, c.words);
+    assert.deepStrictEqual(got.words, c.final, c.words.length + ' words');
+    for (const w of got.words) assert.strictEqual(gen.validate(c.words.concat([w])), null);
+  }
+});
+
+test('finalWords errors', () => {
+  for (const n of [0, 10, 12, 13, 22, 24, 25]) {
+    assert.ok(SeedPoet.finalWords(data, new Array(n).fill('abandon')).error, n + ' words');
+  }
+  assert.match(SeedPoet.finalWords(data, new Array(10).fill('abandon').concat(['notaword'])).error, /not in the wordlist/);
+});

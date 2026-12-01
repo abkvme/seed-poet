@@ -10,6 +10,7 @@
  *   poem.lines   -> [["verb","adj","noun"], ...]
  *   poem.words() -> 24-word BIP39 mnemonic
  *   SeedPoet.validate(words) -> null if valid, else an error message
+ *   SeedPoet.finalWords(data, words) -> every valid last word for 11..23 words
  */
 (function (root, factory) {
   'use strict';
@@ -192,6 +193,38 @@
       }
       return null;
     };
+  }
+
+  // finalWords(list, words): every word completing 11, 14, 17, 20 or 23 words into
+  // a valid mnemonic, in wordlist order (Go: internal/bip39 FinalWords).
+  // Returns {words: [...]} or {error: '...'}.
+  function finalWords(list, words) {
+    var index = new Map();
+    list.forEach(function (w, i) { index.set(w, i); });
+    var n = words.length + 1;
+    if (n < 12 || n > 24 || n % 3 !== 0) {
+      return { error: 'bip39: need 11, 14, 17, 20 or 23 words, got ' + words.length };
+    }
+    var totalBits = n * 11, csBits = totalBits / 33, entBits = totalBits - csBits;
+    var freeBits = 11 - csBits, known = words.length * 11;
+    var bits = new Uint8Array(entBits);
+    for (var i = 0; i < words.length; i++) {
+      var idx = index.get(words[i]);
+      if (idx === undefined) { bits.fill(0); return { error: 'bip39: "' + words[i] + '" is not in the wordlist' }; }
+      for (var b = 10; b >= 0; b--) bits[i * 11 + (10 - b)] = (idx >> b) & 1;
+    }
+    var out = [], entropy = new Uint8Array(entBits / 8);
+    for (var r = 0; r < (1 << freeBits); r++) {
+      for (i = 0; i < freeBits; i++) bits[known + i] = (r >> (freeBits - 1 - i)) & 1;
+      entropy.fill(0);
+      for (i = 0; i < entBits; i++) entropy[i >> 3] |= bits[i] << (7 - (i & 7));
+      var sum = sha256(entropy);
+      out.push(list[(r << csBits) | (sum[0] >> (8 - csBits))]);
+      sum.fill(0);
+    }
+    bits.fill(0);
+    entropy.fill(0);
+    return { words: out };
   }
 
   // ---------- Syllables: same heuristic as internal/syllable ----------
@@ -390,6 +423,7 @@
     countSyllables: countSyllables,
     sha256: sha256,
     validate: function (data, words) { return makeValidator(normalizeData(data).bip39)(words); },
+    finalWords: function (data, words) { return finalWords(normalizeData(data).bip39, words); },
     RNG: RNG
   };
 });

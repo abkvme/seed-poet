@@ -63,3 +63,11 @@ func Validate(words []string) error {
 func Wordlist() []string {
 	return append([]string(nil), wordlist.BIP39Words...)
 }
+
+// FinalWords returns every BIP39 word that completes words (11, 14, 17, 20 or
+// 23 English words) into a valid mnemonic, in wordlist order: 128 answers for
+// 12 words, 8 for 24. Use it when the other words were picked by hand (dice,
+// cards); pick one of the answers at random.
+func FinalWords(words []string) ([]string, error) {
+	return bip39.FinalWords(words)
+}

@@ -2,8 +2,8 @@
 // It caches only the site's own static files. Poems are never fetched, so
 // there is nothing secret to cache. POST requests (no-JS server poems) pass through.
 'use strict';
-const CACHE = 'seedpoet-2.2.2-715de3b3';
-const URLS = ["/","/about","/assets/app.e2322b4be5.js","/assets/data.6d82e27841.js","/assets/drill.d5a4dfcecd.js","/assets/pdf.3b53484cde.js","/assets/seedpoet.f6f626da26.js","/assets/site.5992d379e9.css","/assets/site.8bce1e819a.js","/es/about","/es/guide/memorize-seed-phrase","/expired","/favicon.ico","/favicon.svg","/guide/memorize-seed-phrase","/icons/icon-192.png","/manifest.webmanifest","/pt/about","/pt/guide/memorize-seed-phrase","/wordlist"];
+const CACHE = 'seedpoet-2.2.2-fa25ebde';
+const URLS = ["/","/about","/assets/app.e2322b4be5.js","/assets/data.6d82e27841.js","/assets/drill.d5a4dfcecd.js","/assets/pdf.3b53484cde.js","/assets/seedpoet.668d960642.js","/assets/site.5992d379e9.css","/assets/site.8bce1e819a.js","/es/about","/es/guide/memorize-seed-phrase","/expired","/favicon.ico","/favicon.svg","/guide/memorize-seed-phrase","/icons/icon-192.png","/manifest.webmanifest","/pt/about","/pt/guide/memorize-seed-phrase","/wordlist"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(URLS)).then(() => self.skipWaiting()));
