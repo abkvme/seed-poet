@@ -1101,3 +1101,47 @@ main > .chains a {
   color: var(--dim);
   font-variant-numeric: tabular-nums;
 }
+
+/* ---------- /last-word calculator ---------- */
+.warn-box {
+  margin: 1rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px dashed rgba(255, 209, 102, 0.5);
+  color: var(--amber);
+}
+
+.warn-box p {
+  color: var(--amber);
+}
+
+.lw {
+  margin: 1rem 0;
+}
+
+.lw label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+}
+
+.lw textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--mono);
+  resize: vertical;
+}
+
+.lw textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.lw .cta {
+  margin: 0.8rem 0 0.4rem;
+}

@@ -77,6 +77,7 @@ as an app.
 ```bash
 go install github.com/abkvme/seed-poet/v2/cmd/seedpoet@latest
 seedpoet 24
+seedpoet lastword   # type 11 or 23 words, get every valid BIP39 last word (checksum)
 ```
 
 Or download a binary for Linux, macOS or Windows from [Releases](https://github.com/abkvme/seed-poet/releases)

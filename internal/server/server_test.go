@@ -31,7 +31,7 @@ func do(h http.Handler, method, path string, hdr map[string]string) *httptest.Re
 
 func TestPagesHeadersAndSEO(t *testing.T) {
 	h := handler(t)
-	for _, path := range []string{"/", "/about", "/wordlist", "/guide/memorize-seed-phrase", "/expired",
+	for _, path := range []string{"/", "/about", "/wordlist", "/last-word", "/guide/memorize-seed-phrase", "/expired",
 		"/es/about", "/pt/about", "/es/guide/memorize-seed-phrase", "/pt/guide/memorize-seed-phrase"} {
 		rec := do(h, http.MethodGet, path, nil)
 		if rec.Code != http.StatusOK {

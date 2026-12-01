@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIP39 Last Word (Checksum) Calculator, Offline | Seed Poet</title>
+<meta name="description" content="Find every valid last word of a BIP39 seed phrase: enter 11 or 23 words and get the 128 or 8 words that complete the checksum, numbered. Runs in your browser, nothing is sent.">
+<link rel="canonical" href="https://seedpoet.com/last-word">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="OxiSoft">
+<meta name="application-name" content="Seed Poet">
+<meta name="apple-mobile-web-app-title" content="Seed Poet">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#020a05">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seed Poet">
+<meta property="og:title" content="BIP39 last word (checksum) calculator">
+<meta property="og:description" content="Find every valid last word of a BIP39 seed phrase: enter 11 or 23 words and get the 128 or 8 words that complete the checksum, numbered. Runs in your browser, nothing is sent.">
+<meta property="og:url" content="https://seedpoet.com/last-word">
+<meta property="og:image" content="https://seedpoet.com/og.png">
+<meta property="og:image:secure_url" content="https://seedpoet.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seed Poet: your BIP39 seed phrase as a rhyming poem, generated in your browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BIP39 last word (checksum) calculator">
+<meta name="twitter:description" content="Find every valid last word of a BIP39 seed phrase: enter 11 or 23 words and get the 128 or 8 words that complete the checksum, numbered. Runs in your browser, nothing is sent.">
+<meta name="twitter:image" content="https://seedpoet.com/og.png">
+<meta name="twitter:image:alt" content="Seed Poet: your BIP39 seed phrase as a rhyming poem, generated in your browser">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.86e719d6f4.css" integrity="sha384-cfnJF5lEtbMAYOq9sxcxysbinOr7Oy2mrhjliB7HjBrL5XoeKOUjmmX&#43;uTRZNuZh">
+<link rel="author" href="/about">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://seedpoet.com/last-word#page","@type":"WebPage","description":"Find every valid last word of a BIP39 seed phrase: enter 11 or 23 words and get the 128 or 8 words that complete the checksum, numbered. Runs in your browser, nothing is sent.","inLanguage":"en","isPartOf":{"@id":"https://seedpoet.com/#website"},"mainEntity":{"@id":"https://seedpoet.com/last-word#app"},"name":"BIP39 last word (checksum) calculator","url":"https://seedpoet.com/last-word"},{"@id":"https://seedpoet.com/last-word#app","@type":"WebApplication","applicationCategory":"SecurityApplication","browserRequirements":"Requires JavaScript","description":"Find every valid last word of a BIP39 seed phrase: enter 11 or 23 words and get the 128 or 8 words that complete the checksum, numbered. Runs in your browser, nothing is sent.","isAccessibleForFree":true,"name":"BIP39 last word calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"operatingSystem":"Any (web browser)","publisher":{"@id":"https://oxisoft.io/#organization"},"url":"https://seedpoet.com/last-word"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://seedpoet.com/","name":"Seed Poet","position":1},{"@type":"ListItem","item":"https://seedpoet.com/last-word","name":"BIP39 last word calculator","position":2}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30"><span>Seed<b>//</b>Poet</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/">Generator</a>
+    <a href="/about">About</a>
+    <a href="/wordlist">Wordlist</a>
+    <a href="https://github.com/abkvme/seed-poet" rel="noopener">GitHub</a>
+  </nav>
+</header>
+<main id="main" class="prose wordlist lastword">
+  <p class="hud">Seed<span>.</span>Poet <span>//</span> last word</p>
+  <h1>BIP39 last word (checksum) calculator</h1>
+
+  <p>The last word of a BIP39 seed phrase is not free: part of it is a checksum of the words before it. If you pick the first 11 or 23 words yourself, for example with dice, only some words can finish the phrase. For 12 words there are 128 valid last words, for 24 words there are 8. A wallet rejects every other one.</p>
+  <p>Type your 11 or 23 words below and this page lists every valid last word, with its number on the <a href="/wordlist">BIP39 word list</a> (1 to 2048) and its 4-letter code. Any of them gives a valid phrase; pick one at random, for example with another dice roll, not the one you like best.</p>
+
+  <div class="warn-box">
+    <p><strong>Typing a real seed into any website is a risk.</strong> This page runs only in your browser: it cannot send anything (its security policy blocks every network request), stores nothing, and wipes the words after 15 minutes, on "Clear now" and when you leave. Still, for a wallet with real value, do it offline: load this page, disconnect from the internet, then type. Or use the command line tool, which reads the words from standard input: <code>seedpoet lastword</code> (<a href="https://github.com/abkvme/seed-poet#command-line-go" rel="noopener">install</a>).</p>
+  </div>
+
+  <noscript><p class="noscript-box" id="lw-nojs">This calculator needs JavaScript, because it runs only on your device and the words never go to a server. Turn JavaScript on, or use the command line tool <code>seedpoet lastword</code>.</p></noscript>
+
+  <section class="lw" id="lastword" data-ttl="900" hidden>
+    <label for="lw-input">Your first 11 or 23 words, separated by spaces</label>
+    <textarea id="lw-input" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" data-lt-active="false" placeholder="word word word ..."></textarea>
+    <div class="cta">
+      <button class="btn" id="lw-run" type="button">Find last words</button>
+      <button class="btn warn" id="lw-clear" type="button">Clear now</button>
+    </div>
+    <p class="poem-status" id="lw-status" role="status"></p>
+    <div id="lw-result" hidden>
+      <h2 id="lw-result-title"><span id="lw-count"></span> valid last words</h2>
+      <ol class="word-index" id="lw-list" translate="no" aria-labelledby="lw-result-title"></ol>
+    </div>
+  </section>
+
+  <h2 id="how">How the checksum works</h2>
+  <p>Each word stands for 11 bits. 12 words carry 132 bits: 128 bits of randomness and a 4-bit checksum, the first 4 bits of the SHA-256 hash of those 128 bits. 24 words carry 264 bits: 256 bits of randomness and an 8-bit checksum. So the last word holds the final 7 bits of randomness (12 words) or the final 3 bits (24 words), plus the checksum. That is why there are 2<sup>7</sup> = 128 or 2<sup>3</sup> = 8 valid last words. The 15 and 18 and 21-word lengths work the same way.</p>
+
+  <h2 id="choose">Should you choose your own words?</h2>
+  <p>Only with real randomness. People who pick words by taste, from a favourite phrase or a song, produce phrases that are easy to guess. Dice or coin flips are fine if every roll counts. If you just want a phrase, let a generator use your device's random source: <a href="/?words=24">Seed Poet writes a valid 24-word phrase as a rhyming poem</a>, with a correct last word already in place. Seed Poet cannot turn a phrase you already have into a poem; its poems are written from fresh random words.</p>
+
+  <div class="cta">
+    <a class="btn" href="/?words=12"><span class="k">12</span> words</a>
+    <a class="btn" href="/?words=24"><span class="k">24</span> words</a>
+  </div>
+</main>
+<footer class="site-footer">
+  <p class="credit">Developed by <a href="https://oxisoft.io" rel="noopener">OxiSoft</a></p>
+  <nav aria-label="Footer">
+    <a href="/about#privacy">Privacy</a>
+    <a href="/wordlist">BIP39 word list</a>
+    <a href="/guide/memorize-seed-phrase">Memorizing</a>
+    <a href="https://github.com/abkvme/seed-poet" rel="noopener">Source code</a>
+    <a href="/seedpoet-offline.html" download>Offline version</a>
+    <span>v2.3.0</span>
+  </nav>
+</footer>
+<script src="/assets/data.6d82e27841.js" integrity="sha384-SQQ7/I8zl7JwAKFksVNkrOYKFH2NPL6Phqcht8LD5gRDdzns9giwsZO4/SkvUY59" defer></script>
+<script src="/assets/seedpoet.4264cbc85c.js" integrity="sha384-xA0pr7SeUCPGoNY6pa7ItGiKX4MBaGl307gQmAdQWI5x06cQCmE1nkqXaT5j9/Z5" defer></script>
+<script src="/assets/lastword.0a9e8c5652.js" integrity="sha384-l&#43;dh&#43;2D&#43;rBR&#43;ckXVHIo2hZ8TQ7SLgGig/thJLLUhutbEzvnQy7ZSfx6jrE3AAquX" defer></script>
+<script src="/assets/site.8bce1e819a.js" integrity="sha384-xiZQgrBaaD6MtDyg2utRsIkGRQCaCKykarYEiUH/lqrd8PwF7SvZibePV4Z1TA4B" defer></script>
+</body>
+</html>

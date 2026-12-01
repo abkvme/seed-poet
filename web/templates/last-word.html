@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+{{template "head" .}}</head>
+<body>
+{{template "header" .}}
+<main id="main" class="prose wordlist lastword">
+  <p class="hud">Seed<span>.</span>Poet <span>//</span> last word</p>
+  <h1>BIP39 last word (checksum) calculator</h1>
+
+  <p>The last word of a BIP39 seed phrase is not free: part of it is a checksum of the words before it. If you pick the first 11 or 23 words yourself, for example with dice, only some words can finish the phrase. For 12 words there are 128 valid last words, for 24 words there are 8. A wallet rejects every other one.</p>
+  <p>Type your 11 or 23 words below and this page lists every valid last word, with its number on the <a href="/wordlist">BIP39 word list</a> (1 to 2048) and its 4-letter code. Any of them gives a valid phrase; pick one at random, for example with another dice roll, not the one you like best.</p>
+
+  <div class="warn-box">
+    <p><strong>Typing a real seed into any website is a risk.</strong> This page runs only in your browser: it cannot send anything (its security policy blocks every network request), stores nothing, and wipes the words after {{.TTLMinutes}} minutes, on "Clear now" and when you leave. Still, for a wallet with real value, do it offline: load this page, disconnect from the internet, then type. Or use the command line tool, which reads the words from standard input: <code>seedpoet lastword</code> (<a href="https://github.com/abkvme/seed-poet#command-line-go" rel="noopener">install</a>).</p>
+  </div>
+
+  <noscript><p class="noscript-box" id="lw-nojs">This calculator needs JavaScript, because it runs only on your device and the words never go to a server. Turn JavaScript on, or use the command line tool <code>seedpoet lastword</code>.</p></noscript>
+
+  <section class="lw" id="lastword" data-ttl="{{.TTL}}" hidden>
+    <label for="lw-input">Your first 11 or 23 words, separated by spaces</label>
+    <textarea id="lw-input" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" data-lt-active="false" placeholder="word word word ..."></textarea>
+    <div class="cta">
+      <button class="btn" id="lw-run" type="button">Find last words</button>
+      <button class="btn warn" id="lw-clear" type="button">Clear now</button>
+    </div>
+    <p class="poem-status" id="lw-status" role="status"></p>
+    <div id="lw-result" hidden>
+      <h2 id="lw-result-title"><span id="lw-count"></span> valid last words</h2>
+      <ol class="word-index" id="lw-list" translate="no" aria-labelledby="lw-result-title"></ol>
+    </div>
+  </section>
+
+  <h2 id="how">How the checksum works</h2>
+  <p>Each word stands for 11 bits. 12 words carry 132 bits: 128 bits of randomness and a 4-bit checksum, the first 4 bits of the SHA-256 hash of those 128 bits. 24 words carry 264 bits: 256 bits of randomness and an 8-bit checksum. So the last word holds the final 7 bits of randomness (12 words) or the final 3 bits (24 words), plus the checksum. That is why there are 2<sup>7</sup> = 128 or 2<sup>3</sup> = 8 valid last words. The 15 and 18 and 21-word lengths work the same way.</p>
+
+  <h2 id="choose">Should you choose your own words?</h2>
+  <p>Only with real randomness. People who pick words by taste, from a favourite phrase or a song, produce phrases that are easy to guess. Dice or coin flips are fine if every roll counts. If you just want a phrase, let a generator use your device's random source: <a href="/?words=24">Seed Poet writes a valid 24-word phrase as a rhyming poem</a>, with a correct last word already in place. Seed Poet cannot turn a phrase you already have into a poem; its poems are written from fresh random words.</p>
+
+  <div class="cta">
+    <a class="btn" href="/?words=12"><span class="k">12</span> words</a>
+    <a class="btn" href="/?words=24"><span class="k">24</span> words</a>
+  </div>
+</main>
+{{template "footer" .}}
+<script src="{{asset "js/data.js"}}" integrity="{{sri "js/data.js"}}" defer></script>
+<script src="{{asset "js/seedpoet.js"}}" integrity="{{sri "js/seedpoet.js"}}" defer></script>
+<script src="{{asset "js/lastword.js"}}" integrity="{{sri "js/lastword.js"}}" defer></script>
+{{template "site-scripts" .}}
+</body>
+</html>

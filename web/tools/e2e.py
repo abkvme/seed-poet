@@ -189,6 +189,42 @@ def browser_suite(bt, tmp):
     page.wait_for_timeout(200)
     check(vis and not page.is_visible("#strength-info"), f"{name}: strength popup opens and closes")
 
+    # /last-word: every valid final word, computed on the page; input never leaves it.
+    for n in (12, 24):
+        first = M.generate(128 if n == 12 else 256).split()[:-1]
+        want = [w for w in M.wordlist if M.check(" ".join(first + [w]))]
+        page.goto(BASE + "/last-word")
+        attrs = page.eval_on_selector("#lw-input", "e => [e.getAttribute('autocomplete'), e.spellcheck, e.getAttribute('autocapitalize'), e.name, e.form]")
+        check(attrs == ["off", False, "off", "", None], f"{name}: /last-word input has no autocomplete/spellcheck, no name, no form ({attrs})")
+        page.fill("#lw-input", " ".join(first).upper())
+        page.click("#lw-run")
+        got = page.eval_on_selector_all("#lw-list li", "els => els.map(e => e.textContent.trim().split(/\\s+/))")
+        check([g[1] for g in got] == want and len(want) == (128 if n == 12 else 8)
+              and all(g[0] == str(M.wordlist.index(g[1]) + 1) for g in got),
+              f"{name}: /last-word lists the {len(want)} valid last words for {n - 1} words, numbered ({len(got)})")
+        check(page.url == BASE + "/last-word", f"{name}: /last-word input not in the URL ({page.url})")
+        check(page.evaluate("localStorage.length + sessionStorage.length") == 0, f"{name}: /last-word stores nothing")
+    page.evaluate("window.__off = (window.__off || 0) + 15*60*1000 + 1000")
+    page.wait_for_timeout(1300)
+    check(page.input_value("#lw-input") == "" and page.locator("#lw-list li").count() == 0,
+          f"{name}: /last-word wiped after 15 min")
+    page.fill("#lw-input", " ".join(first[:5]))
+    page.click("#lw-run")
+    check("You entered 5" in page.text_content("#lw-status"), f"{name}: /last-word rejects a wrong word count")
+    page.fill("#lw-input", " ".join(first[:22] + ["notaword"]))
+    page.click("#lw-run")
+    check("not" in page.text_content("#lw-status") and page.locator("#lw-list li").count() == 0,
+          f"{name}: /last-word rejects a word off the list")
+    page.fill("#lw-input", " ".join(first))
+    page.click("#lw-run")
+    page.click("#lw-clear")
+    check(page.input_value("#lw-input") == "" and page.locator("#lw-list li").count() == 0, f"{name}: /last-word Clear now wipes")
+    page.fill("#lw-input", " ".join(first))
+    page.goto(BASE + "/about")
+    page.go_back()
+    page.wait_for_timeout(300)
+    check(page.input_value("#lw-input") == "", f"{name}: /last-word input gone after leaving and coming back")
+
     check(not errors, f"{name}: no console/CSP errors {errors}")
     check(not foreign, f"{name}: no fetch/xhr or third-party requests {foreign}")
 
@@ -217,7 +253,7 @@ def browser_suite(bt, tmp):
     for w in (320, 360, 412):
         pg = ctx.new_page()
         pg.set_viewport_size({"width": w, "height": 740})
-        for path in ("/", "/about", "/wordlist", "/guide/memorize-seed-phrase", "/es/about", "/pt/guide/memorize-seed-phrase"):
+        for path in ("/", "/about", "/wordlist", "/last-word", "/guide/memorize-seed-phrase", "/es/about", "/pt/guide/memorize-seed-phrase"):
             pg.goto(BASE + path)
             pg.wait_for_timeout(300)
             over = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
