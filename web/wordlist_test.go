@@ -1,6 +1,9 @@
 package web
 
 import (
+	"os"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/abkvme/seed-poet/v2/data"
@@ -47,5 +50,35 @@ func TestWordlistOrderedIsOfficialOrder(t *testing.T) {
 		if n.N != i+1 || n.Word != data.BIP39[i] {
 			t.Fatalf("entry %d = %d %q, want %d %q", i, n.N, n.Word, i+1, data.BIP39[i])
 		}
+	}
+}
+
+// Metal backup plates keep only the first four letters: they must name exactly
+// one word, and the built page must mark every word's code.
+func TestWordlistCodesUniqueAndRendered(t *testing.T) {
+	seen := map[string]string{}
+	for _, w := range data.BIP39 {
+		c, rest := code(w)
+		if c+rest != w || len(c) > CodeLen || (len(w) >= CodeLen && len(c) != CodeLen) {
+			t.Fatalf("code(%q) = %q + %q", w, c, rest)
+		}
+		if other, dup := seen[c]; dup {
+			t.Fatalf("prefix %q shared by %s and %s", c, other, w)
+		}
+		seen[c] = w
+	}
+	page, err := os.ReadFile("dist/wordlist.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(page)
+	for i, n := range BuildWordlist().Ordered {
+		want := `<span class="n">` + strconv.Itoa(i+1) + `</span> <b class="c">` + n.Code + `</b>` + n.Rest + `</li>`
+		if !strings.Contains(html, want) {
+			t.Fatalf("dist/wordlist.html lacks %q (run go run ./cmd/buildweb)", want)
+		}
+	}
+	if !strings.Contains(html, `id="metal"`) {
+		t.Fatal("dist/wordlist.html lacks the metal backups section")
 	}
 }

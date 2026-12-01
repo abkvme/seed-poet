@@ -234,6 +234,9 @@ def browser_suite(bt, tmp):
     ordered = pg.eval_on_selector_all("ol.word-index li", "els => els.map(e => e.textContent.trim().split(/\\s+/))")
     check(ordered == [[str(i + 1), w] for i, w in enumerate(M.wordlist)],
           f"{name}: /wordlist numbered list = official order 1..2048 ({len(ordered)})")
+    codes = pg.eval_on_selector_all("ol.word-index li b.c", "els => els.map(e => e.textContent)")
+    check(codes == [w[:4] for w in M.wordlist] and len(set(codes)) == 2048,
+          f"{name}: /wordlist marks each word's unique 4-letter code ({len(codes)}, {len(set(codes))} unique)")
     pg.close()
 
     # Memorize guide: static page, canonical, cites the counter-view, linked from the footer.

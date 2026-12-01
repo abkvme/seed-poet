@@ -1,7 +1,7 @@
 {
   "css/site.css": {
-    "path": "/assets/site.8a6c5fc641.css",
-    "sri": "sha384-eDZvWW01dYPDplFUC0C2TqkbcyqOLeyS6GFn/MVpRdG9tm6P3DTFGRtTDCYQZScy"
+    "path": "/assets/site.5992d379e9.css",
+    "sri": "sha384-TYFHE6ajoKF8TVui1/d5tFI4WbByCwaVZh8TqxOBwMYxwsDbJjn1wd/ohARsd1h7"
   },
   "js/app.js": {
     "path": "/assets/app.e2322b4be5.js",
@@ -20,8 +20,8 @@
     "sri": "sha384-vQwK27xOJUP5WORLBFv1TXYoutKR1XSk6gRVWq3ChKA3i0uLHBThpVz2r0APhem/"
   },
   "js/seedpoet.js": {
-    "path": "/assets/seedpoet.48c0369ad7.js",
-    "sri": "sha384-txoxgFoXvWsdPcKXJZw0kp7mM/ANZoaekdxH5KS3Bgdh5hC99JGwgDgwspjePgsU"
+    "path": "/assets/seedpoet.f6f626da26.js",
+    "sri": "sha384-qzLDqds89SXov2B8l1pV4xpXyL0nj9o/rDOpb4beju4NoY9tuS7UKcw6QPWywAV/"
   },
   "js/site.js": {
     "path": "/assets/site.8bce1e819a.js",

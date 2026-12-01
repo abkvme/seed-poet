@@ -25,10 +25,25 @@ type Wordlist struct {
 	Total   int
 }
 
-// Numbered is one word of the official list with its 1-based number.
+// Numbered is one word of the official list with its 1-based number. Code is
+// the word's first four letters (the whole word when shorter), unique across
+// the list, which is what metal backup plates keep; Rest is the remainder.
 type Numbered struct {
 	N    int
 	Word string
+	Code string
+	Rest string
+}
+
+// CodeLen is how many leading letters identify a BIP39 English word.
+const CodeLen = 4
+
+// code splits a word into its unique prefix and the rest.
+func code(w string) (string, string) {
+	if len(w) <= CodeLen {
+		return w, ""
+	}
+	return w[:CodeLen], w[CodeLen:]
 }
 
 var endingRE = regexp.MustCompile(`[aeiouy]+[^aeiouy]*$`)
@@ -100,7 +115,8 @@ func BuildWordlist() Wordlist {
 	}
 	wl.Total += len(wl.Lone)
 	for i, w := range data.BIP39 {
-		wl.Ordered = append(wl.Ordered, Numbered{N: i + 1, Word: w})
+		c, rest := code(w)
+		wl.Ordered = append(wl.Ordered, Numbered{N: i + 1, Word: w, Code: c, Rest: rest})
 	}
 	return wl
 }
@@ -113,7 +129,7 @@ func wordlistLD() template.JS {
 				"@type":       "WebPage",
 				"@id":         Site + "/wordlist#page",
 				"url":         Site + "/wordlist",
-				"name":        "BIP39 word list, numbered and grouped by rhyme",
+				"name":        "BIP39 word list, numbered, with 4-letter codes, grouped by rhyme",
 				"isPartOf":    map[string]string{"@id": Site + "/#website"},
 				"inLanguage":  "en",
 				"description": wordlistDesc,
@@ -129,8 +145,8 @@ func wordlistLD() template.JS {
 	})
 }
 
-const wordlistDesc = "All 2048 BIP39 English words, numbered 1 to 2048 in official order and grouped by " +
-	"rhyme: the groups Seed Poet uses for its seed phrase poems."
+const wordlistDesc = "All 2048 BIP39 English words, numbered 1 to 2048 in official order with each word's " +
+	"unique 4-letter code for metal backups, and grouped by rhyme for Seed Poet's seed phrase poems."
 
 var builtWordlist *Wordlist
 

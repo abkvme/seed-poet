@@ -1090,6 +1090,11 @@ main > .chains a {
   color: var(--ink);
 }
 
+.prose b.c {
+  color: var(--green);
+  font-weight: 700;
+}
+
 .prose ol.word-index .n {
   display: inline-block;
   min-width: 2.6em;
