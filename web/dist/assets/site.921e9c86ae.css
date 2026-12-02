@@ -1214,3 +1214,73 @@ main > .chains a {
 .lw .cta {
   margin: 0.8rem 0 0.4rem;
 }
+
+/* ---------- /wordlist "Find a word" (SP-37) ---------- */
+.wf {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line-strong);
+}
+
+.wf h2 {
+  margin-top: 0;
+}
+
+.wf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.wf-row input {
+  box-sizing: border-box;
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--mono);
+}
+
+.wf-row input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.lw label.wf-zero {
+  margin: 0.5rem 0 0;
+}
+
+.wf-result {
+  margin: 0.4rem 0;
+}
+
+.wf-result .wf-word {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 1.2em;
+}
+
+.wf-result .btn {
+  margin-left: 0.4rem;
+}
+
+.wf-note {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+
+.prose ol.word-index li.hit {
+  outline: 1px solid var(--green);
+  background: var(--bg-2);
+}
+
+@media print {
+  .prose ol.word-index li.hit {
+    outline: none;
+    background: none;
+  }
+}

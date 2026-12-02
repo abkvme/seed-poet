@@ -232,6 +232,61 @@ def browser_suite(bt, tmp):
     page.wait_for_timeout(300)
     check(page.input_value("#lw-input") == "", f"{name}: /last-word input gone after leaving and coming back")
 
+    # SP-37: /wordlist "Find a word": number / 4-letter code / word -> word, looked up in the page.
+    page.goto(BASE + "/wordlist")
+    page.wait_for_load_state("networkidle")
+    attrs = page.eval_on_selector("#wf-input", "e => [e.getAttribute('autocomplete'), e.spellcheck, e.getAttribute('autocapitalize'), e.name, e.form]")
+    check(page.is_visible("#find") and attrs == ["off", False, "off", "", None],
+          f"{name}: /wordlist find box shown, input without autocomplete/spellcheck/name/form ({attrs})")
+    reqs = []
+
+    def on_req(r):
+        reqs.append(r)
+
+    page.on("request", on_req)
+
+    def find(q):
+        page.fill("#wf-input", q)
+        page.click("#wf-run")
+        return page.text_content("#wf-word") if page.is_visible("#wf-result") else None
+
+    got = {q: find(q) for q in ("1", "2048", "zoo", "aban", "ABIL", "zebra", "abandxx")}
+    check(got == {"1": "abandon", "2048": "zoo", "zoo": "zoo", "aban": "abandon", "ABIL": "ability",
+                  "zebra": "zebra", "abandxx": "abandon"}, f"{name}: /wordlist find: number, code, word lookups ({got})")
+    find("1000")
+    info = page.text_content("#wf-info")
+    hit = page.eval_on_selector_all("ol.word-index li.hit", "els => els.map(e => e.textContent.trim())")
+    check("number 1000 of 2048" in info and "index 999" in info and hit == ["1000 " + M.wordlist[999]],
+          f"{name}: /wordlist find shows number + index + code and highlights the row ({info!r}, {hit})")
+    page.check("#wf-zero")
+    check(find("0") == "abandon" and find("2047") == "zoo" and find("2048") is None,
+          f"{name}: /wordlist find counts from 0 when ticked")
+    page.uncheck("#wf-zero")
+    for bad in ("0", "2049", "qqqq", "abandon ability", "12ab"):
+        check(find(bad) is None and "expired" in page.get_attribute("#wf-status", "class")
+              and page.locator("ol.word-index li.hit").count() == 0, f"{name}: /wordlist find rejects {bad!r}")
+    find("zoo")
+    page.click("#wf-show")
+    check(page.eval_on_selector("ol.word-index li.hit", "e => { var r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }"),
+          f"{name}: /wordlist Show it in the list scrolls to the row")
+    check(page.url == BASE + "/wordlist" and page.evaluate("localStorage.length + sessionStorage.length") == 0 and not reqs,
+          f"{name}: /wordlist find: nothing in the URL or storage, no request ({[r.url for r in reqs]})")
+    page.remove_listener("request", on_req)
+    page.click("#wf-clear")
+    check(page.input_value("#wf-input") == "" and not page.is_visible("#wf-result")
+          and page.locator("ol.word-index li.hit").count() == 0, f"{name}: /wordlist find Clear now wipes")
+    find("2048")
+    page.evaluate("window.__off = (window.__off || 0) + 15*60*1000 + 1000")
+    page.wait_for_timeout(1300)
+    check(page.input_value("#wf-input") == "" and not page.is_visible("#wf-result"), f"{name}: /wordlist find wiped after 15 min")
+    find("2048")
+    page.goto(BASE + "/about")
+    page.go_back()
+    page.wait_for_timeout(300)
+    check(page.input_value("#wf-input") == "" and page.locator("ol.word-index li.hit").count() == 0,
+          f"{name}: /wordlist find empty after leaving and coming back")
+    page.evaluate("window.__off = 0")
+
     check(not errors, f"{name}: no console/CSP errors {errors}")
     check(not foreign, f"{name}: no fetch/xhr or third-party requests {foreign}")
 

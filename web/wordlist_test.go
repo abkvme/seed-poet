@@ -113,3 +113,29 @@ func TestWordlistPrintable(t *testing.T) {
 		t.Error("site.js lacks the Print the list handler")
 	}
 }
+
+// SP-37: the "Find a word" box is on the page, script-driven, with an input
+// that has no name, no form and no autocomplete (same rules as /last-word).
+func TestWordlistFindBoxRendered(t *testing.T) {
+	page, err := os.ReadFile("dist/wordlist.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(page)
+	for _, want := range []string{
+		`<section class="lw wf" id="find" data-ttl="900" hidden>`,
+		`<input id="wf-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"`,
+		`id="wf-run"`, `id="wf-clear"`, `id="wf-zero"`, `id="wf-result"`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Fatalf("dist/wordlist.html lacks %q (run go run ./cmd/buildweb)", want)
+		}
+	}
+	box := html[strings.Index(html, `id="find"`):strings.Index(html, `id="rhymes"`)]
+	if strings.Contains(box, "<form") || strings.Contains(box, "name=") || strings.Contains(box, "action=") {
+		t.Fatal("find box must not have a form or named fields")
+	}
+	if strings.Index(html, `id="find"`) > strings.Index(html, `class="word-index"`) {
+		t.Fatal("find box must come before the numbered list")
+	}
+}
