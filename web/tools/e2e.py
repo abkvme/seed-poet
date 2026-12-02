@@ -60,7 +60,14 @@ def browser_suite(bt, tmp):
     ctx.add_init_script(CLOCK)
     page = ctx.new_page()
     errors, foreign = [], []
-    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    # Firefox logs this when the test navigates away while the service worker is still
+    # answering an icon request (the page is gone, so the response has nowhere to go).
+    # Users never see it; seen ~1 in 4 prod runs (2026-12-02). Ignored for icons only:
+    # a failing script/style still fails the check, and the offline checks cover the cache.
+    sw_abort = re.compile(r"Failed to load ‘" + re.escape(BASE) + r"/(favicon\.(svg|ico)|icons/[\w.-]+\.png)’\. "
+                          r"A ServiceWorker intercepted the request and encountered an unexpected error\.")
+    page.on("console", lambda m: m.type == "error"
+            and not (name == "firefox" and sw_abort.search(m.text)) and errors.append(m.text))
     page.on("pageerror", lambda e: errors.append(str(e)))
     # WebKit reports the service worker script download (GET /sw.js, no body) as "fetch".
     page.on("request", lambda r: (urlparse(r.url).netloc not in (ORIGIN, "")
