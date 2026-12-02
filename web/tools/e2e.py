@@ -273,6 +273,20 @@ def browser_suite(bt, tmp):
     codes = pg.eval_on_selector_all("ol.word-index li b.c", "els => els.map(e => e.textContent)")
     check(codes == [w[:4] for w in M.wordlist] and len(set(codes)) == 2048,
           f"{name}: /wordlist marks each word's unique 4-letter code ({len(codes)}, {len(set(codes))} unique)")
+    # SP-35: Print button (script) + print stylesheet keeping only the numbered list.
+    check(pg.is_visible("#print-list"), f"{name}: /wordlist Print button shown")
+    pg.evaluate("window.print = () => { document.documentElement.dataset.printed = '1' }")
+    pg.click("#print-list")
+    check(pg.get_attribute("html", "data-printed") == "1", f"{name}: /wordlist Print button calls window.print")
+    pg.emulate_media(media="print")
+    check(pg.is_visible("ol.word-index") and pg.is_visible(".print-head") and pg.is_visible(".print-foot")
+          and not pg.is_visible("#rhymes") and not pg.is_visible(".word-groups") and not pg.is_visible(".site-header")
+          and not pg.is_visible("#print-list") and not pg.is_visible("h1"),
+          f"{name}: /wordlist print media shows only the numbered list + header/credit")
+    check(pg.eval_on_selector("ol.word-index", "e => getComputedStyle(e).columnCount") == "4",
+          f"{name}: /wordlist prints in 4 columns")
+    pg.emulate_media(media="screen")
+    check(pg.evaluate("document.getAnimations().length") == 0, f"{name}: /wordlist no animations")
     pg.close()
 
     # Memorize guide: static page, canonical, cites the counter-view, linked from the footer.
@@ -331,6 +345,17 @@ def chromium_extras(p, tmp):
     words = wait_poem(pg, 24)
     check(len(words) == 24 and M.check(" ".join(words)) and not errs, f"offline file: valid poem from disk {errs}")
     pg.close()
+
+    # SP-35: printed /wordlist = 2048 numbered entries on <= 8 A4 pages, nothing else from the page.
+    page.goto(BASE + "/wordlist")
+    pdf_path = tmp + "/wordlist.pdf"
+    page.pdf(path=pdf_path, format="A4")
+    rd = PdfReader(pdf_path)
+    flat = re.sub(r"\s+", "", "".join(pp.extract_text() for pp in rd.pages))
+    hits = sum(f"{i + 1}{w}" in flat for i, w in enumerate(M.wordlist))
+    check(hits == 2048 and len(rd.pages) <= 8 and "Rhymegroups" not in flat and "OxiSoft" in flat,
+          f"/wordlist PDF: {hits}/2048 numbered words on {len(rd.pages)} A4 pages, credit kept")
+    os.remove(pdf_path)
 
     # PWA: installable, service worker, works offline.
     if BASE.startswith("https://") or "localhost" in BASE:

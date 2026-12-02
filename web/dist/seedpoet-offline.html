@@ -1137,6 +1137,75 @@ main > .chains a {
   font-variant-numeric: tabular-nums;
 }
 
+/* /wordlist print: only the numbered list, 4 columns, black on white (SP-35). */
+.print-only {
+  display: none;
+}
+
+.print-row .btn {
+  margin-left: 0.4rem;
+}
+
+@page wordlist {
+  margin: 10mm 10mm 12mm;
+}
+
+@media print {
+  html,
+  body.page-wordlist,
+  body.page-wordlist main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.page-wordlist {
+    display: block;
+    min-height: 0;
+    font-size: 8.5pt;
+    line-height: 1.2;
+  }
+
+  body.page-wordlist main {
+    page: wordlist;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.page-wordlist main > :not(.word-index):not(.print-only) {
+    display: none !important;
+  }
+
+  body.page-wordlist .print-only {
+    display: block;
+    margin: 0 0 2mm;
+    color: #000;
+    font-size: 8.5pt;
+  }
+
+  body.page-wordlist .print-foot {
+    margin: 2mm 0 0;
+    padding-top: 1mm;
+    border-top: 0.3pt solid #000;
+  }
+
+  body.page-wordlist .prose ol.word-index {
+    margin: 0;
+    columns: 4;
+    column-gap: 6mm;
+  }
+
+  body.page-wordlist .prose ol.word-index li {
+    break-inside: avoid;
+    color: #000;
+  }
+
+  body.page-wordlist .prose ol.word-index .n,
+  body.page-wordlist .prose b.c {
+    color: #000;
+  }
+}
+
 /* ---------- /last-word calculator ---------- */
 .warn-box {
   margin: 1rem 0;
@@ -1273,7 +1342,7 @@ main > .chains a {
     <a href="https://seedpoet.com/wordlist">BIP39 word list</a>
     <a href="https://seedpoet.com/guide/memorize-seed-phrase">Memorizing</a>
     <a href="https://github.com/abkvme/seed-poet" rel="noopener">Source code</a>
-    <span>v2.3.0</span>
+    <span>v2.3.1</span>
   </nav>
 </footer>
 <script>/*! Seed Poet word data (BIP39 English + categories + rhymes), generated from data/ */
@@ -1696,7 +1765,7 @@ globalThis.SeedPoetData={"adjectives":[2,5,7,8,16,23,33,36,41,50,51,55,62,68,71,
   }
 
   return {
-    version: '2.3.0',
+    version: '2.3.1',
     createGenerator: createGenerator,
     normalizeData: normalizeData,
     cryptoRNG: cryptoRNG,
@@ -2232,6 +2301,15 @@ globalThis.SeedPoetData={"adjectives":[2,5,7,8,16,23,33,36,41,50,51,55,62,68,71,
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     });
   }
+})();
+
+// /wordlist: "Print the list" button (the print stylesheet keeps only the numbered list).
+(function () {
+  'use strict';
+  var btn = document.getElementById('print-list');
+  if (!btn || typeof window.print !== 'function') return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () { window.print(); });
 })();
 </script>
 </body>

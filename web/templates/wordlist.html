@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 {{template "head" .}}</head>
-<body>
+<body class="page-wordlist">
 {{template "header" .}}
 <main id="main" class="prose wordlist">
+  <p class="print-only print-head">BIP39 English word list, {{.Wordlist.Total}} words, numbered 1 to {{.Wordlist.Total}}, bold = 4-letter code. seedpoet.com/wordlist</p>
   <p class="hud">Seed<span>.</span>Poet <span>//</span> wordlist</p>
   <h1>BIP39 word list, by rhyme and by number</h1>
 
@@ -37,7 +38,9 @@
 
   <h2 id="numbered">All {{.Wordlist.Total}} words in order, numbered, with 4-letter codes</h2>
   <p>Numbers run from 1 to {{.Wordlist.Total}}, the way most metal backup plates count. Software counts from 0, so its index is one less: abandon is 1 here and 0 in code.</p>
+  <p class="print-row">For a paper or metal backup, print the list: the printout holds only the {{.Wordlist.Total}} numbered words with their codes, in four columns. <button type="button" class="btn" id="print-list" hidden>Print the list</button></p>
   <ol class="word-index">{{range .Wordlist.Ordered}}<li><span class="n">{{.N}}</span> <b class="c">{{.Code}}</b>{{.Rest}}</li>{{end}}</ol>
+  <p class="print-only print-foot">Official BIP39 English list. Printed from seedpoet.com, made by OxiSoft (oxisoft.io). Your own words go only onto the backup itself, never into a printer or a computer.</p>
 
   <p>Source: the official <a href="https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt" rel="noopener">BIP39 English word list</a>. How the poems are built: <a href="/about">About Seed Poet</a>.</p>
 

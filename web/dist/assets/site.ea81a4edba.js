@@ -8,3 +8,12 @@
     });
   }
 })();
+
+// /wordlist: "Print the list" button (the print stylesheet keeps only the numbered list).
+(function () {
+  'use strict';
+  var btn = document.getElementById('print-list');
+  if (!btn || typeof window.print !== 'function') return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () { window.print(); });
+})();

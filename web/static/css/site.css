@@ -1102,6 +1102,75 @@ main > .chains a {
   font-variant-numeric: tabular-nums;
 }
 
+/* /wordlist print: only the numbered list, 4 columns, black on white (SP-35). */
+.print-only {
+  display: none;
+}
+
+.print-row .btn {
+  margin-left: 0.4rem;
+}
+
+@page wordlist {
+  margin: 10mm 10mm 12mm;
+}
+
+@media print {
+  html,
+  body.page-wordlist,
+  body.page-wordlist main {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body.page-wordlist {
+    display: block;
+    min-height: 0;
+    font-size: 8.5pt;
+    line-height: 1.2;
+  }
+
+  body.page-wordlist main {
+    page: wordlist;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.page-wordlist main > :not(.word-index):not(.print-only) {
+    display: none !important;
+  }
+
+  body.page-wordlist .print-only {
+    display: block;
+    margin: 0 0 2mm;
+    color: #000;
+    font-size: 8.5pt;
+  }
+
+  body.page-wordlist .print-foot {
+    margin: 2mm 0 0;
+    padding-top: 1mm;
+    border-top: 0.3pt solid #000;
+  }
+
+  body.page-wordlist .prose ol.word-index {
+    margin: 0;
+    columns: 4;
+    column-gap: 6mm;
+  }
+
+  body.page-wordlist .prose ol.word-index li {
+    break-inside: avoid;
+    color: #000;
+  }
+
+  body.page-wordlist .prose ol.word-index .n,
+  body.page-wordlist .prose b.c {
+    color: #000;
+  }
+}
+
 /* ---------- /last-word calculator ---------- */
 .warn-box {
   margin: 1rem 0;

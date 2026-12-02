@@ -146,7 +146,7 @@ func wordlistLD() template.JS {
 }
 
 const wordlistDesc = "All 2048 BIP39 English words, numbered 1 to 2048 in official order with each word's " +
-	"unique 4-letter code for metal backups, and grouped by rhyme for Seed Poet's seed phrase poems."
+	"unique 4-letter code for metal backups, as a printable list, and grouped by rhyme for Seed Poet's poems."
 
 var builtWordlist *Wordlist
 

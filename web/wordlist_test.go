@@ -82,3 +82,34 @@ func TestWordlistCodesUniqueAndRendered(t *testing.T) {
 		t.Fatal("dist/wordlist.html lacks the metal backups section")
 	}
 }
+
+// SP-35: /wordlist prints as a clean numbered list (button + print stylesheet + credit).
+func TestWordlistPrintable(t *testing.T) {
+	page, err := os.ReadFile("dist/wordlist.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(page)
+	for _, want := range []string{`<body class="page-wordlist">`, `id="print-list" hidden>Print the list</button>`,
+		`class="print-only print-head"`, `class="print-only print-foot"`, `OxiSoft`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("dist/wordlist.html lacks %q (run go run ./cmd/buildweb)", want)
+		}
+	}
+	css, err := os.ReadFile("static/css/site.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"main > :not(.word-index):not(.print-only)", "columns: 4;", "break-inside: avoid;", "page: wordlist;"} {
+		if !strings.Contains(string(css), want) {
+			t.Errorf("site.css lacks the /wordlist print rule %q", want)
+		}
+	}
+	js, err := os.ReadFile("static/js/site.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(js), "getElementById('print-list')") || !strings.Contains(string(js), "window.print()") {
+		t.Error("site.js lacks the Print the list handler")
+	}
+}
