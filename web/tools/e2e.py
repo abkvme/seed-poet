@@ -8,7 +8,10 @@ it in the official Playwright container or in CI.
 Generated poems are checked with the reference BIP39 library (python-mnemonic). Downloaded
 PDFs and offline files go to a temp dir that is deleted at the end: they hold real seeds.
 """
+import csv
+import hashlib
 import io
+import json
 import os
 import re
 import shutil
@@ -335,6 +338,33 @@ def browser_suite(bt, tmp):
     codes = pg.eval_on_selector_all("ol.word-index li b.c", "els => els.map(e => e.textContent)")
     check(codes == [w[:4] for w in M.wordlist] and len(set(codes)) == 2048,
           f"{name}: /wordlist marks each word's unique 4-letter code ({len(codes)}, {len(set(codes))} unique)")
+    # SP-38: downloads (official english.txt byte for byte, JSON, CSV), hash shown on the page.
+    sha = "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda"
+    hrefs = pg.eval_on_selector_all("#download ~ ul.downloads a", "els => els.map(e => [e.getAttribute('href'), e.getAttribute('download')])")
+    check(hrefs == [["/bip39-english.txt", "english.txt"], ["/bip39-english.json", "bip39-english.json"],
+                    ["/bip39-english.csv", "bip39-english.csv"]] and pg.text_content("code.sha") == sha,
+          f"{name}: /wordlist download links + official SHA-256 shown ({hrefs})")
+    got = {}
+    for f in ("txt", "json", "csv"):
+        r = ctx.request.get(BASE + "/bip39-english." + f)
+        got[f] = (r.status, r.headers.get("content-type", ""), r.body())
+    words = got["txt"][2].decode().split("\n")
+    check(got["txt"][0] == 200 and got["txt"][1].startswith("text/plain") and hashlib.sha256(got["txt"][2]).hexdigest() == sha
+          and words[:-1] == M.wordlist and words[-1] == "",
+          f"{name}: /bip39-english.txt = official list, sha256 matches ({got['txt'][:2]})")
+    check(got["json"][0] == 200 and got["json"][1].startswith("application/json") and json.loads(got["json"][2]) == M.wordlist,
+          f"{name}: /bip39-english.json = 2048 words in order ({got['json'][:2]})")
+    rows = list(csv.reader(io.StringIO(got["csv"][2].decode())))
+    check(got["csv"][0] == 200 and got["csv"][1].split(";")[0] in ("text/csv", "application/octet-stream")
+          and rows[0] == ["number", "index", "word", "code4"]
+          and rows[1:] == [[str(i + 1), str(i), w, w[:4]] for i, w in enumerate(M.wordlist)],
+          f"{name}: /bip39-english.csv = 2048 rows number,index,word,code4 ({got['csv'][:2]}, {len(rows)} rows)")
+    with pg.expect_download() as dl:
+        pg.click("ul.downloads a[download='english.txt']")
+    d = dl.value
+    dpath = d.path()
+    check(d.suggested_filename == "english.txt" and dpath and hashlib.sha256(open(dpath, "rb").read()).hexdigest() == sha,
+          f"{name}: /wordlist english.txt download saves as english.txt with the official hash ({d.suggested_filename})")
     # SP-35: Print button (script) + print stylesheet keeping only the numbered list.
     check(pg.is_visible("#print-list"), f"{name}: /wordlist Print button shown")
     pg.evaluate("window.print = () => { document.documentElement.dataset.printed = '1' }")

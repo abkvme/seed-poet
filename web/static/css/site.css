@@ -901,6 +901,11 @@ main > .chains a {
   color: var(--green);
 }
 
+/* /wordlist download: the 64-hex SHA-256 must wrap on phones (SP-38). */
+.prose code.sha {
+  overflow-wrap: anywhere;
+}
+
 .center {
   text-align: center;
 }

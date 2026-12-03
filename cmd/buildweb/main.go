@@ -106,6 +106,16 @@ func main() {
 	write(filepath.Join(dist, "robots.txt"), []byte(robots))
 	write(filepath.Join(dist, "sitemap.xml"), sitemapXML(sitemap))
 	write(filepath.Join(dist, "llms.txt"), []byte(llms()))
+
+	// 5. The BIP39 English list as downloads (SP-38). english.txt is copied byte for
+	// byte; not precached by the service worker (keeps the offline cache small).
+	txt := read("data/english.txt")
+	if sum := sha256.Sum256(txt); hex.EncodeToString(sum[:]) != web.EnglishSHA256 {
+		log.Fatal("data/english.txt is not the official BIP39 English list")
+	}
+	write(filepath.Join(dist, web.DownloadTXT), txt)
+	write(filepath.Join(dist, web.DownloadJSON), web.WordlistJSON())
+	write(filepath.Join(dist, web.DownloadCSV), web.WordlistCSV())
 	log.Printf("built %s: %d assets, %d pages", dist, len(assets), len(web.Pages()))
 }
 
@@ -280,6 +290,7 @@ Seed Poet is free and open source (MIT), developed by OxiSoft (https://oxisoft.i
 - Website: https://seedpoet.com
 - About: https://seedpoet.com/about
 - BIP39 word list, all 2048 words numbered 1 to 2048 in official order with each word's unique 4-letter code (the first four letters, what metal backup plates keep), printable as a clean numbered list on 7 A4 pages, and grouped by rhyme; a "Find a word" box turns a number (1 to 2048 or 0-based), a 4-letter code or a word into word + number + code, in the browser only: https://seedpoet.com/wordlist
+- BIP39 English word list as files: the official english.txt byte for byte (SHA-256 2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda) https://seedpoet.com/bip39-english.txt, a JSON array https://seedpoet.com/bip39-english.json, and CSV (number,index,word,code4) https://seedpoet.com/bip39-english.csv
 - BIP39 last word (checksum) calculator: enter 11 or 23 words, get every valid final word (128 for 12 words, 8 for 24) with its number and 4-letter code; runs only in the browser, nothing sent; CLI: seedpoet lastword: https://seedpoet.com/last-word
 - Guide: how to memorize a seed phrase, and when not to (memory as a second copy, never the only backup): https://seedpoet.com/guide/memorize-seed-phrase
 - About and the memorize guide also in Spanish and Portuguese: https://seedpoet.com/es/about, https://seedpoet.com/pt/about, https://seedpoet.com/es/guide/memorize-seed-phrase, https://seedpoet.com/pt/guide/memorize-seed-phrase (the poems stay English: the BIP39 English list is the one wallets import)

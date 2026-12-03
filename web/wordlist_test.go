@@ -1,7 +1,13 @@
 package web
 
 import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/csv"
+	"encoding/hex"
+	"encoding/json"
 	"os"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
@@ -137,5 +143,72 @@ func TestWordlistFindBoxRendered(t *testing.T) {
 	}
 	if strings.Index(html, `id="find"`) > strings.Index(html, `class="word-index"`) {
 		t.Fatal("find box must come before the numbered list")
+	}
+}
+
+// SP-38: the downloads are the official list (byte for byte, hash), JSON and CSV
+// with 2048 rows in order and unique codes, linked from /wordlist with the hash.
+func TestWordlistDownloads(t *testing.T) {
+	txt, err := os.ReadFile("dist/" + DownloadTXT)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if sum := sha256.Sum256(txt); hex.EncodeToString(sum[:]) != EnglishSHA256 {
+		t.Fatalf("dist/%s sha256 %x, want the official %s", DownloadTXT, sum, EnglishSHA256)
+	}
+	if lines := strings.Split(strings.TrimSuffix(string(txt), "\n"), "\n"); len(lines) != 2048 || strings.Contains(string(txt), "\r") {
+		t.Fatalf("english.txt: %d lines", len(lines))
+	}
+	js, err := os.ReadFile("dist/" + DownloadJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var words []string
+	if err := json.Unmarshal(js, &words); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(words, data.BIP39) || !bytes.Equal(js, WordlistJSON()) {
+		t.Fatalf("json: %d words, not the official order or stale dist", len(words))
+	}
+	csvb, err := os.ReadFile("dist/" + DownloadCSV)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows, err := csv.NewReader(bytes.NewReader(csvb)).ReadAll()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != 2049 || strings.Join(rows[0], ",") != "number,index,word,code4" {
+		t.Fatalf("csv: %d rows, header %v", len(rows), rows[0])
+	}
+	codes := map[string]bool{}
+	for i, r := range rows[1:] {
+		w := data.BIP39[i]
+		c, _ := code(w)
+		if r[0] != strconv.Itoa(i+1) || r[1] != strconv.Itoa(i) || r[2] != w || r[3] != c || !strings.HasPrefix(w, r[3]) {
+			t.Fatalf("csv row %d = %v", i+1, r)
+		}
+		codes[r[3]] = true
+	}
+	if len(codes) != 2048 {
+		t.Fatalf("csv codes: %d unique", len(codes))
+	}
+	page, err := os.ReadFile("dist/wordlist.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(page)
+	for _, want := range []string{`id="download"`, `href="/` + DownloadTXT + `" download="english.txt"`,
+		`href="/` + DownloadJSON + `"`, `href="/` + DownloadCSV + `"`, `<code class="sha" translate="no">` + EnglishSHA256 + `</code>`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("dist/wordlist.html lacks %q (run go run ./cmd/buildweb)", want)
+		}
+	}
+	sw, err := os.ReadFile("dist/sw.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(sw), "bip39-english") {
+		t.Error("downloads must not be precached by the service worker")
 	}
 }

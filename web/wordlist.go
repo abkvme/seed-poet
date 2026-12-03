@@ -4,6 +4,7 @@ import (
 	"html/template"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/abkvme/seed-poet/v2/data"
@@ -146,7 +147,44 @@ func wordlistLD() template.JS {
 }
 
 const wordlistDesc = "All 2048 BIP39 English words, numbered 1 to 2048 with each word's unique 4-letter code " +
-	"for metal backups: look up a number or code, print the list, or browse the words by rhyme."
+	"for metal backups: look up a number or code, print the list, download it (txt, JSON, CSV) or browse the words by rhyme."
+
+// EnglishSHA256 is the SHA-256 of the official BIP39 english.txt (bitcoin/bips),
+// shown on /wordlist next to the download; a test checks the served file against it.
+const EnglishSHA256 = "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda"
+
+// Download files of the BIP39 English list, written by cmd/buildweb at the site root.
+const (
+	DownloadTXT  = "bip39-english.txt"  // byte-identical copy of data/english.txt
+	DownloadJSON = "bip39-english.json" // JSON array of the 2048 words in order
+	DownloadCSV  = "bip39-english.csv"  // number,index,word,code4
+)
+
+// WordlistJSON is the list as a JSON array, one word per line, in official order.
+func WordlistJSON() []byte {
+	var b strings.Builder
+	b.WriteString("[\n")
+	for i, w := range data.BIP39 {
+		b.WriteString(`  "` + w + `"`)
+		if i < len(data.BIP39)-1 {
+			b.WriteByte(',')
+		}
+		b.WriteByte('\n')
+	}
+	b.WriteString("]\n")
+	return []byte(b.String())
+}
+
+// WordlistCSV is the list as CSV: 1-based number, 0-based index, word, 4-letter code.
+func WordlistCSV() []byte {
+	var b strings.Builder
+	b.WriteString("number,index,word,code4\n")
+	for i, w := range data.BIP39 {
+		c, _ := code(w)
+		b.WriteString(strconv.Itoa(i+1) + "," + strconv.Itoa(i) + "," + w + "," + c + "\n")
+	}
+	return []byte(b.String())
+}
 
 var builtWordlist *Wordlist
 

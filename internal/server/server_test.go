@@ -148,6 +148,7 @@ func TestStaticFiles(t *testing.T) {
 		"/manifest.webmanifest": "application/manifest+json", "/sw.js": "javascript", "/robots.txt": "text/plain",
 		"/sitemap.xml": "xml", "/llms.txt": "text/plain", "/favicon.ico": "image", "/favicon.svg": "image/svg",
 		"/og.png": "image/png", "/icons/icon-512.png": "image/png", "/seedpoet-offline.html": "text/html",
+		"/bip39-english.txt": "text/plain", "/bip39-english.json": "application/json", "/bip39-english.csv": "",
 	} {
 		rec := do(h, http.MethodGet, path, nil)
 		if rec.Code != http.StatusOK || !strings.Contains(rec.Header().Get("Content-Type"), ct) {
