@@ -35,8 +35,9 @@
   var info = $('wf-info');
   var rows = Array.prototype.slice.call(document.querySelectorAll('ol.word-index li'));
   var words = rows.map(function (li) {
-    var n = li.querySelector('.n');
-    return li.textContent.slice(n ? n.textContent.length : 0).trim();
+    var c = li.querySelector('.c');
+    var rest = c && c.nextSibling && c.nextSibling.nodeType === 3 ? c.nextSibling.textContent : '';
+    return c ? (c.textContent + rest).trim() : '';
   });
   if (words.length !== 2048) return;
   var ttl = parseInt(box.getAttribute('data-ttl'), 10) || 900;
@@ -45,6 +46,11 @@
   var hit = -1;
 
   box.hidden = false;
+
+  function bin11(i) {
+    var s = i.toString(2);
+    return '00000000000'.slice(s.length) + s;
+  }
 
   function setStatus(msg, bad) {
     status.textContent = msg;
@@ -85,11 +91,14 @@
   function find() {
     var q = input.value.trim().toLowerCase();
     arm();
-    if (!q) return fail('Type a number, a 4-letter code or a word.');
+    if (!q) return fail('Type a number, an 11-digit binary, a 4-letter code or a word.');
     if (/\s/.test(q)) return fail('One entry at a time: type a single number, code or word.');
     var i = -1;
     var how = '';
-    if (/^\d+$/.test(q)) {
+    if (/^[01]{11}$/.test(q)) {
+      i = parseInt(q, 2);
+      how = ' (read as 11-bit binary)';
+    } else if (/^\d+$/.test(q)) {
       var n = parseInt(q, 10);
       i = zero.checked ? n : n - 1;
       if (i < 0 || i > 2047) {
@@ -114,7 +123,7 @@
     hit = i;
     rows[i].classList.add('hit');
     wordEl.textContent = w;
-    info.textContent = 'is number ' + (i + 1) + ' of 2048 (software index ' + i + '), 4-letter code ' + w.slice(0, 4) + how + '.';
+    info.textContent = 'is number ' + (i + 1) + ' of 2048 (software index ' + i + '), 4-letter code ' + w.slice(0, 4) + ', binary ' + bin11(i) + how + '.';
     result.hidden = false;
     setStatus('Looked up on this page. Nothing was sent or stored.', false);
   }

@@ -10,14 +10,14 @@
   <h1>BIP39 word list, by rhyme and by number</h1>
 
   <p>BIP39 (Bitcoin Improvement Proposal 39) is the standard that turns a wallet's secret into a recovery phrase of 12 or 24 words. Every word comes from one fixed list of {{.Wordlist.Total}} English words. The first four letters of each word are unique, so a wallet can recognise a word from its start, and the last word carries a checksum.</p>
-  <p>This page shows the whole English list, sorted by sound instead of alphabet. The first part holds the rhyme groups that <a href="/">Seed Poet</a> uses to end the lines of its poems: the nouns at the end of two lines of a couplet always come from the same group. The second part puts every other word next to the words that end the same way. At the end comes the <a href="#numbered">whole list in official order, numbered</a>, with each word's <a href="#metal">4-letter code</a> marked, for looking up a word's number or its short form, and the list as <a href="#download">files to download</a> (the official english.txt, JSON, CSV).</p>
+  <p>This page shows the whole English list, sorted by sound instead of alphabet. The first part holds the rhyme groups that <a href="/">Seed Poet</a> uses to end the lines of its poems: the nouns at the end of two lines of a couplet always come from the same group. The second part puts every other word next to the words that end the same way. At the end comes the <a href="#numbered">whole list in official order, numbered</a>, with each word's <a href="#metal">4-letter code</a> marked and its <a href="#binary">11-bit binary index</a>, for looking up a word's number or its short form, and the list as <a href="#download">files to download</a> (the official english.txt, JSON, CSV).</p>
   <p>Never pick seed words yourself: people choose badly and a chosen phrase is easy to guess. Let a generator use real randomness. Picked 11 or 23 words with dice? The <a href="/last-word">last word calculator</a> lists every word that completes them with a valid checksum. <a href="/?words=24">Write a 24-word poem</a> and every word on it will be on this list.</p>
 
   <section class="lw wf" id="find" data-ttl="{{.TTL}}" hidden>
     <h2 id="find-title">Find a word</h2>
-    <label for="wf-input">A number (1 to {{.Wordlist.Total}}), a 4-letter code or a word</label>
+    <label for="wf-input">A number (1 to {{.Wordlist.Total}}), an 11-digit binary index, a 4-letter code or a word</label>
     <div class="wf-row">
-      <input id="wf-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" data-lt-active="false" placeholder="1, 2048, aban, zoo ...">
+      <input id="wf-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" data-gramm="false" data-lt-active="false" placeholder="1, 2048, aban, zoo, 11111111111 ...">
       <button class="btn" id="wf-run" type="button">Find</button>
       <button class="btn warn" id="wf-clear" type="button">Clear now</button>
     </div>
@@ -50,10 +50,14 @@
   <h2 id="metal">Metal backups: the first 4 letters</h2>
   <p>Steel plates and stamped washers have room for only a few letters per word, so most keep the first four. In the BIP39 English list no two words share their first four letters, so those four always lead back to exactly one word: <b class="c">aban</b>don, <b class="c">abil</b>ity, <b class="c">zoo</b>. Words of three or four letters are their own code. Below, each word's code is the highlighted part.</p>
 
-  <h2 id="numbered">All {{.Wordlist.Total}} words in order, numbered, with 4-letter codes</h2>
+  <h2 id="binary">Binary plates: each word as 11 bits</h2>
+  <p>BIP39 makes every word stand for 11 bits, because 2<sup>11</sup> = {{.Wordlist.Total}}. A word's binary form is its software index, counted from 0, written as 11 binary digits with the highest bit first: <b class="c">abandon</b> (index 0) is <code translate="no">00000000000</code>, <b class="c">ability</b> (index 1) is <code translate="no">00000000001</code>, <b class="c">zoo</b> (index 2047) is <code translate="no">11111111111</code>. Punched and dot-marked steel plates store a phrase this way, one row of 11 holes per word, with the holes worth 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2 and 1 from left to right.</p>
+  <p>A 12-word phrase is 12 &times; 11 = 132 bits: 128 bits of randomness plus a 4-bit checksum. A 24-word phrase is 264 bits: 256 plus 8. Read a plate back exactly the way it was punched: from the left, and counting from 0, so <code translate="no">00000000001</code> is ability, not abandon. The list below shows each word's binary on the right, and the find box above takes an 11-digit binary too.</p>
+
+  <h2 id="numbered">All {{.Wordlist.Total}} words in order, numbered, with 4-letter codes and binary</h2>
   <p>Numbers run from 1 to {{.Wordlist.Total}}, the way most metal backup plates count. Software counts from 0, so its index is one less: abandon is 1 here and 0 in code.</p>
-  <p class="print-row">For a paper or metal backup, print the list: the printout holds only the {{.Wordlist.Total}} numbered words with their codes, in four columns. <button type="button" class="btn" id="print-list" hidden>Print the list</button></p>
-  <ol class="word-index">{{range .Wordlist.Ordered}}<li><span class="n">{{.N}}</span> <b class="c">{{.Code}}</b>{{.Rest}}</li>{{end}}</ol>
+  <p class="print-row">For a paper or metal backup, print the list: the printout holds only the {{.Wordlist.Total}} numbered words with their codes, in four columns (the binary column stays on screen). <button type="button" class="btn" id="print-list" hidden>Print the list</button></p>
+  <ol class="word-index">{{range .Wordlist.Ordered}}<li><span class="n">{{.N}}</span> <b class="c">{{.Code}}</b>{{.Rest}} <span class="bin" translate="no">{{.Bin}}</span></li>{{end}}</ol>
   <p class="print-only print-foot">Official BIP39 English list. Printed from seedpoet.com, made by OxiSoft (oxisoft.io). Your own words go only onto the backup itself, never into a printer or a computer.</p>
 
   <h2 id="download">Download the BIP39 English word list</h2>
@@ -61,7 +65,7 @@
   <ul class="downloads">
     <li><a href="/bip39-english.txt" download="english.txt">english.txt</a>: the official file, byte for byte, one word per line</li>
     <li><a href="/bip39-english.json" download="bip39-english.json">bip39-english.json</a>: a JSON array of the words in order</li>
-    <li><a href="/bip39-english.csv" download="bip39-english.csv">bip39-english.csv</a>: number (1 to {{.Wordlist.Total}}), index (0 to 2047), word, 4-letter code</li>
+    <li><a href="/bip39-english.csv" download="bip39-english.csv">bip39-english.csv</a>: number (1 to {{.Wordlist.Total}}), index (0 to 2047), word, 4-letter code, 11-bit binary</li>
   </ul>
   <p>SHA-256 of english.txt, the same as the official list's: <code class="sha" translate="no">2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3b24dbda</code>. Check your copy with <code>sha256sum english.txt</code> (Linux), <code>shasum -a 256 english.txt</code> (macOS) or <code>certutil -hashfile english.txt SHA256</code> (Windows).</p>
 

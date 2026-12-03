@@ -29,11 +29,22 @@ type Wordlist struct {
 // Numbered is one word of the official list with its 1-based number. Code is
 // the word's first four letters (the whole word when shorter), unique across
 // the list, which is what metal backup plates keep; Rest is the remainder.
+// Bin is the 0-based index in 11 bits, what binary (punched) plates store.
 type Numbered struct {
 	N    int
 	Word string
 	Code string
 	Rest string
+	Bin  string
+}
+
+// Bits is how many bits one BIP39 word stands for (2^11 = 2048).
+const Bits = 11
+
+// binary11 is a 0-based index as 11 binary digits, highest bit first.
+func binary11(i int) string {
+	s := strconv.FormatInt(int64(i), 2)
+	return strings.Repeat("0", Bits-len(s)) + s
 }
 
 // CodeLen is how many leading letters identify a BIP39 English word.
@@ -117,7 +128,7 @@ func BuildWordlist() Wordlist {
 	wl.Total += len(wl.Lone)
 	for i, w := range data.BIP39 {
 		c, rest := code(w)
-		wl.Ordered = append(wl.Ordered, Numbered{N: i + 1, Word: w, Code: c, Rest: rest})
+		wl.Ordered = append(wl.Ordered, Numbered{N: i + 1, Word: w, Code: c, Rest: rest, Bin: binary11(i)})
 	}
 	return wl
 }
@@ -130,7 +141,7 @@ func wordlistLD() template.JS {
 				"@type":       "WebPage",
 				"@id":         Site + "/wordlist#page",
 				"url":         Site + "/wordlist",
-				"name":        "BIP39 word list, numbered, with 4-letter codes, grouped by rhyme",
+				"name":        "BIP39 word list, numbered, with 4-letter codes and 11-bit binary, grouped by rhyme",
 				"isPartOf":    map[string]string{"@id": Site + "/#website"},
 				"inLanguage":  "en",
 				"description": wordlistDesc,
@@ -147,7 +158,7 @@ func wordlistLD() template.JS {
 }
 
 const wordlistDesc = "All 2048 BIP39 English words, numbered 1 to 2048 with each word's unique 4-letter code " +
-	"for metal backups: look up a number or code, print the list, download it (txt, JSON, CSV) or browse the words by rhyme."
+	"and 11-bit binary index for metal backups: look up a number, code or binary, print the list, download it (txt, JSON, CSV) or browse the words by rhyme."
 
 // EnglishSHA256 is the SHA-256 of the official BIP39 english.txt (bitcoin/bips),
 // shown on /wordlist next to the download; a test checks the served file against it.
@@ -157,7 +168,7 @@ const EnglishSHA256 = "2f5eed53a4727b4bf8880d8f3f199efc90e58503646d9ff8eff3a2ed3
 const (
 	DownloadTXT  = "bip39-english.txt"  // byte-identical copy of data/english.txt
 	DownloadJSON = "bip39-english.json" // JSON array of the 2048 words in order
-	DownloadCSV  = "bip39-english.csv"  // number,index,word,code4
+	DownloadCSV  = "bip39-english.csv"  // number,index,word,code4,binary11
 )
 
 // WordlistJSON is the list as a JSON array, one word per line, in official order.
@@ -175,13 +186,14 @@ func WordlistJSON() []byte {
 	return []byte(b.String())
 }
 
-// WordlistCSV is the list as CSV: 1-based number, 0-based index, word, 4-letter code.
+// WordlistCSV is the list as CSV: 1-based number, 0-based index, word, 4-letter code,
+// 11-bit binary index (added last in SP-39 so earlier columns keep their place).
 func WordlistCSV() []byte {
 	var b strings.Builder
-	b.WriteString("number,index,word,code4\n")
+	b.WriteString("number,index,word,code4,binary11\n")
 	for i, w := range data.BIP39 {
 		c, _ := code(w)
-		b.WriteString(strconv.Itoa(i+1) + "," + strconv.Itoa(i) + "," + w + "," + c + "\n")
+		b.WriteString(strconv.Itoa(i+1) + "," + strconv.Itoa(i) + "," + w + "," + c + "," + binary11(i) + "\n")
 	}
 	return []byte(b.String())
 }

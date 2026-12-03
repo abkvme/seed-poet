@@ -1,7 +1,7 @@
 {
   "css/site.css": {
-    "path": "/assets/site.fae83ab605.css",
-    "sri": "sha384-zc0dl0lUUnoAIZkuIgtDY6e6gQN2qDR68h5XHR0wplukU7cQWEP+sclFQzTiHdS1"
+    "path": "/assets/site.d70296e306.css",
+    "sri": "sha384-C1AGEqICd2NdZ3zOJtNFxQEEKNuwvhWZAQNclbxVq5ppwYj4um7AP+oQ7ghnsisO"
   },
   "js/app.js": {
     "path": "/assets/app.e2322b4be5.js",
@@ -24,11 +24,11 @@
     "sri": "sha384-vQwK27xOJUP5WORLBFv1TXYoutKR1XSk6gRVWq3ChKA3i0uLHBThpVz2r0APhem/"
   },
   "js/seedpoet.js": {
-    "path": "/assets/seedpoet.f165e8fb7a.js",
-    "sri": "sha384-tUjpJTIbuJvAeNqlywCgra3gAPDiS90qNByeRO/2UJf5USpQ26ej1eJgKJi/FPQO"
+    "path": "/assets/seedpoet.5a169239eb.js",
+    "sri": "sha384-b1Lwo/XMDyAKUO2zYSApImY45DDsUS+29z/NCL2kGX0TDZpBpGCcgA/VAoTx3sIj"
   },
   "js/site.js": {
-    "path": "/assets/site.00505b8669.js",
-    "sri": "sha384-Q6Fgo+krbGS6IjVhWBrGDw743ensnKVEMNL12WwjsaEFjECQXmCpU0CoLgF+DVIg"
+    "path": "/assets/site.0dd6851290.js",
+    "sri": "sha384-j9P/1L6BhmQFIcf9/GFLksneKuuxtlolvs5IpGIYqFhlqtuIPXjvqxeNx5mZeFeF"
   }
 }

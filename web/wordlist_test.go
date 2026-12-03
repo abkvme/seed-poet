@@ -79,7 +79,7 @@ func TestWordlistCodesUniqueAndRendered(t *testing.T) {
 	}
 	html := string(page)
 	for i, n := range BuildWordlist().Ordered {
-		want := `<span class="n">` + strconv.Itoa(i+1) + `</span> <b class="c">` + n.Code + `</b>` + n.Rest + `</li>`
+		want := `<span class="n">` + strconv.Itoa(i+1) + `</span> <b class="c">` + n.Code + `</b>` + n.Rest + ` <span class="bin" translate="no">` + n.Bin + `</span></li>`
 		if !strings.Contains(html, want) {
 			t.Fatalf("dist/wordlist.html lacks %q (run go run ./cmd/buildweb)", want)
 		}
@@ -117,6 +117,50 @@ func TestWordlistPrintable(t *testing.T) {
 	}
 	if !strings.Contains(string(js), "getElementById('print-list')") || !strings.Contains(string(js), "window.print()") {
 		t.Error("site.js lacks the Print the list handler")
+	}
+}
+
+// SP-39: every row carries its 0-based index as 11 binary digits, and the
+// page explains the rule; abandon and zoo are the two ends.
+func TestWordlistBinary(t *testing.T) {
+	ordered := BuildWordlist().Ordered
+	seen := map[string]bool{}
+	for i, n := range ordered {
+		v, err := strconv.ParseInt(n.Bin, 2, 32)
+		if err != nil || len(n.Bin) != Bits || int(v) != i || int(v) != n.N-1 {
+			t.Fatalf("row %d %s: binary %q", n.N, n.Word, n.Bin)
+		}
+		seen[n.Bin] = true
+	}
+	if len(seen) != 2048 || ordered[0].Bin != "00000000000" || ordered[2047].Bin != "11111111111" || ordered[1].Bin != "00000000001" {
+		t.Fatalf("binary ends: %q %q, %d unique", ordered[0].Bin, ordered[2047].Bin, len(seen))
+	}
+	page, err := os.ReadFile("dist/wordlist.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(page)
+	if c := strings.Count(html, `<span class="bin" translate="no">`); c != 2048 {
+		t.Fatalf("dist/wordlist.html has %d binary cells, want 2048 (run go run ./cmd/buildweb)", c)
+	}
+	for _, want := range []string{`id="binary"`, "128 bits of randomness plus a 4-bit checksum", "256 plus 8", `href="#binary"`} {
+		if !strings.Contains(html, want) {
+			t.Errorf("dist/wordlist.html lacks %q", want)
+		}
+	}
+	js, err := os.ReadFile("static/js/site.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(js), "/^[01]{11}$/") || !strings.Contains(string(js), "parseInt(q, 2)") {
+		t.Error("site.js find box lacks the 11-bit binary lookup")
+	}
+	css, err := os.ReadFile("static/css/site.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(css), "ol.word-index .bin {\n    display: none;") {
+		t.Error("site.css must hide the binary column in print (keeps the 7-page printout)")
 	}
 }
 
@@ -178,14 +222,14 @@ func TestWordlistDownloads(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rows) != 2049 || strings.Join(rows[0], ",") != "number,index,word,code4" {
+	if len(rows) != 2049 || strings.Join(rows[0], ",") != "number,index,word,code4,binary11" {
 		t.Fatalf("csv: %d rows, header %v", len(rows), rows[0])
 	}
 	codes := map[string]bool{}
 	for i, r := range rows[1:] {
 		w := data.BIP39[i]
 		c, _ := code(w)
-		if r[0] != strconv.Itoa(i+1) || r[1] != strconv.Itoa(i) || r[2] != w || r[3] != c || !strings.HasPrefix(w, r[3]) {
+		if r[0] != strconv.Itoa(i+1) || r[1] != strconv.Itoa(i) || r[2] != w || r[3] != c || !strings.HasPrefix(w, r[3]) || r[4] != binary11(i) {
 			t.Fatalf("csv row %d = %v", i+1, r)
 		}
 		codes[r[3]] = true

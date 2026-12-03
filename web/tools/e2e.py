@@ -253,19 +253,25 @@ def browser_suite(bt, tmp):
         page.click("#wf-run")
         return page.text_content("#wf-word") if page.is_visible("#wf-result") else None
 
-    got = {q: find(q) for q in ("1", "2048", "zoo", "aban", "ABIL", "zebra", "abandxx")}
+    got = {q: find(q) for q in ("1", "2048", "zoo", "aban", "ABIL", "zebra", "abandxx", "00000000000", "11111111111", "01111100111")}
     check(got == {"1": "abandon", "2048": "zoo", "zoo": "zoo", "aban": "abandon", "ABIL": "ability",
-                  "zebra": "zebra", "abandxx": "abandon"}, f"{name}: /wordlist find: number, code, word lookups ({got})")
+                  "zebra": "zebra", "abandxx": "abandon", "00000000000": "abandon", "11111111111": "zoo",
+                  "01111100111": M.wordlist[999]}, f"{name}: /wordlist find: number, code, word, 11-bit binary lookups ({got})")
+    find("01111100111")
+    info = page.text_content("#wf-info")
+    check("number 1000 of 2048" in info and "binary 01111100111" in info and "11-bit binary" in info,
+          f"{name}: /wordlist find by binary shows number + binary ({info!r})")
     find("1000")
     info = page.text_content("#wf-info")
     hit = page.eval_on_selector_all("ol.word-index li.hit", "els => els.map(e => e.textContent.trim())")
-    check("number 1000 of 2048" in info and "index 999" in info and hit == ["1000 " + M.wordlist[999]],
+    check("number 1000 of 2048" in info and "index 999" in info and "binary 01111100111" in info
+          and hit == ["1000 " + M.wordlist[999] + " 01111100111"],
           f"{name}: /wordlist find shows number + index + code and highlights the row ({info!r}, {hit})")
     page.check("#wf-zero")
     check(find("0") == "abandon" and find("2047") == "zoo" and find("2048") is None,
           f"{name}: /wordlist find counts from 0 when ticked")
     page.uncheck("#wf-zero")
-    for bad in ("0", "2049", "qqqq", "abandon ability", "12ab"):
+    for bad in ("0", "2049", "qqqq", "abandon ability", "12ab", "1111111111111"):
         check(find(bad) is None and "expired" in page.get_attribute("#wf-status", "class")
               and page.locator("ol.word-index li.hit").count() == 0, f"{name}: /wordlist find rejects {bad!r}")
     find("zoo")
@@ -333,8 +339,19 @@ def browser_suite(bt, tmp):
           f"{name}: /wordlist lists 2048 unique BIP39 words ({len(listed)}, {len(set(listed))} unique)")
     check(pg.get_attribute("link[rel=canonical]", "href") == "https://seedpoet.com/wordlist", f"{name}: /wordlist canonical")
     ordered = pg.eval_on_selector_all("ol.word-index li", "els => els.map(e => e.textContent.trim().split(/\\s+/))")
-    check(ordered == [[str(i + 1), w] for i, w in enumerate(M.wordlist)],
-          f"{name}: /wordlist numbered list = official order 1..2048 ({len(ordered)})")
+    check(ordered == [[str(i + 1), w, format(i, "011b")] for i, w in enumerate(M.wordlist)],
+          f"{name}: /wordlist numbered list = official order 1..2048 with 11-bit binary ({len(ordered)})")
+    ends = pg.eval_on_selector_all("ol.word-index li .bin", "els => [els[0].textContent, els[els.length - 1].textContent, els.length, getComputedStyle(els[0]).display]")
+    check(ends == ["00000000000", "11111111111", 2048, "block"] and pg.is_visible("#binary"),
+          f"{name}: /wordlist binary shown for abandon/zoo + #binary section ({ends})")
+    vp = pg.viewport_size
+    for width in (1366, 390):
+        pg.set_viewport_size({"width": width, "height": 800})
+        bad = pg.evaluate("""(() => { let bad = 0; document.querySelectorAll('ol.word-index li').forEach(li => {
+            const a = li.getBoundingClientRect(), s = li.querySelector('.bin').getBoundingClientRect(), c = li.querySelector('.c').getBoundingClientRect();
+            if (Math.abs(s.right - a.right) > 1 || s.left < c.right || s.top < a.top - 1 || s.bottom > a.bottom + 1) bad++; }); return bad; })()""")
+        check(bad == 0, f"{name}: /wordlist binary sits at the right of its own row at {width}px ({bad} rows off)")
+    pg.set_viewport_size(vp)
     codes = pg.eval_on_selector_all("ol.word-index li b.c", "els => els.map(e => e.textContent)")
     check(codes == [w[:4] for w in M.wordlist] and len(set(codes)) == 2048,
           f"{name}: /wordlist marks each word's unique 4-letter code ({len(codes)}, {len(set(codes))} unique)")
@@ -356,9 +373,9 @@ def browser_suite(bt, tmp):
           f"{name}: /bip39-english.json = 2048 words in order ({got['json'][:2]})")
     rows = list(csv.reader(io.StringIO(got["csv"][2].decode())))
     check(got["csv"][0] == 200 and got["csv"][1].split(";")[0] in ("text/csv", "application/octet-stream")
-          and rows[0] == ["number", "index", "word", "code4"]
-          and rows[1:] == [[str(i + 1), str(i), w, w[:4]] for i, w in enumerate(M.wordlist)],
-          f"{name}: /bip39-english.csv = 2048 rows number,index,word,code4 ({got['csv'][:2]}, {len(rows)} rows)")
+          and rows[0] == ["number", "index", "word", "code4", "binary11"]
+          and rows[1:] == [[str(i + 1), str(i), w, w[:4], format(i, "011b")] for i, w in enumerate(M.wordlist)],
+          f"{name}: /bip39-english.csv = 2048 rows number,index,word,code4,binary11 ({got['csv'][:2]}, {len(rows)} rows)")
     with pg.expect_download() as dl:
         pg.click("ul.downloads a[download='english.txt']")
     d = dl.value
@@ -377,6 +394,7 @@ def browser_suite(bt, tmp):
           f"{name}: /wordlist print media shows only the numbered list + header/credit")
     check(pg.eval_on_selector("ol.word-index", "e => getComputedStyle(e).columnCount") == "4",
           f"{name}: /wordlist prints in 4 columns")
+    check(not pg.is_visible("ol.word-index li .bin"), f"{name}: /wordlist print hides the binary column")
     pg.emulate_media(media="screen")
     check(pg.evaluate("document.getAnimations().length") == 0, f"{name}: /wordlist no animations")
     pg.close()
