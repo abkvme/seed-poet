@@ -408,6 +408,19 @@ def browser_suite(bt, tmp):
     check(pg.locator("#when-not").count() == 1 and pg.locator("a[href*='36_Vasek.pdf']").count() == 1,
           f"{name}: guide has the counter-view with sources")
     check(pg.locator(".site-footer nav[aria-label=Footer] a[href='/guide/memorize-seed-phrase']").count() == 1, f"{name}: guide in footer")
+    # SP-40: what-is section, common questions, Article + BreadcrumbList JSON-LD that parses.
+    check(pg.locator("main h2#what").count() == 1 and pg.locator("main h2#faq").count() == 1
+          and pg.locator("main .faq h3").count() >= 4, f"{name}: guide has what-is and common questions")
+    ld = json.loads(pg.eval_on_selector("script[type='application/ld+json']", "e => e.textContent"))
+    ld_types = {n.get("@type") for n in ld.get("@graph", [])}
+    art = next((n for n in ld.get("@graph", []) if n.get("@type") == "Article"), {})
+    check({"Article", "BreadcrumbList"} <= ld_types and art.get("dateModified") and art.get("datePublished"),
+          f"{name}: guide JSON-LD parses with Article (dates) + BreadcrumbList")
+    for src in ("/wordlist", "/last-word"):
+        p2 = ctx.new_page()
+        p2.goto(BASE + src)
+        check(p2.locator("main a[href='/guide/memorize-seed-phrase']").count() >= 1, f"{name}: {src} links to the guide in the body")
+        p2.close()
     # Translations (SP-24): language links in the footer lead to the Spanish and Portuguese versions.
     pg.click(".site-footer .langs a[hreflang=es]")
     pg.wait_for_load_state()

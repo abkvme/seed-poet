@@ -10,6 +10,9 @@
 
   <p>Uma frase-semente (frase de recuperação, mnemônico) é a chave mestra de uma carteira de criptomoedas: 12 ou 24 palavras da <a href="{{.Base}}/wordlist">lista de palavras BIP39</a>. Quem tem as palavras tem o dinheiro, e se todas as cópias se perderem, o dinheiro também se perde. Este guia mostra como decorar uma frase e defende que, para a maioria das pessoas, a memória deve ser uma segunda cópia, nunca a única.</p>
 
+  <h2 id="what">O que é uma frase-semente (frase mnemônica)?</h2>
+  <p>Uma frase-semente, também chamada de frase de recuperação ou frase mnemônica, é o segredo de uma carteira escrito em palavras em vez de números. O padrão BIP39 transforma 128 ou 256 bits aleatórios em 12 ou 24 palavras, mais uma pequena soma de verificação, usando uma lista fixa de 2048 palavras. Toda carteira compatível com BIP39 consegue recriar as mesmas chaves a partir das mesmas palavras, então a frase é o backup de todas as contas da carteira. Anote-a uma vez, guarde-a offline e nunca a digite em lugar nenhum, a não ser na carteira que você restaura.</p>
+
   <h2 id="short">A resposta curta</h2>
   <ul>
     <li><strong>Sim</strong>, decore a sua frase se isso ajudar: uma frase que você sabe é uma frase que pode conferir com o seu backup, e uma cópia que nenhum ladrão encontra.</li>
@@ -41,6 +44,22 @@
 
   <h2 id="passphrase">Um meio-termo: escreva as palavras, lembre a senha</h2>
   <p>Muitas carteiras aceitam uma senha BIP39 opcional (às vezes chamada de 25ª palavra, definida no <a href="https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki" rel="noopener">BIP39</a>). As 24 palavras vão para o papel ou o metal; a senha fica na sua cabeça. Quem encontrar as palavras escritas vê outra carteira, vazia. O mesmo alerta vale ao contrário: se você esquecer a senha, as palavras escritas não abrem mais os seus fundos, então ela precisa do próprio backup seguro para os seus herdeiros.</p>
+
+  <h2 id="faq">Perguntas frequentes</h2>
+  <div class="faq">
+    <h3 id="faq-should">Devo memorizar a minha frase-semente?</h3>
+    <p>Sim, como segunda cópia, se você vai continuar praticando. Não, como única cópia. Uma frase decorada permite conferir o backup escrito e sobrevive a um roubo, mas pode se apagar sem ninguém perceber e ninguém pode herdá-la. Veja <a href="#when-not">quando não confiar na memória</a>.</p>
+    <h3 id="faq-time">Quanto tempo leva para decorar 12 ou 24 palavras?</h3>
+    <p>Varia de pessoa para pessoa. Com rima ou um palácio da memória, a maior parte do trabalho são algumas sessões curtas nos primeiros dias, e depois as repetições espaçadas mantêm a frase. 24 palavras dão mais ou menos o dobro do trabalho de 12. As repetições contam mais do que o primeiro dia: uma frase aprendida numa noite e nunca revista não estará lá daqui a um ano.</p>
+    <h3 id="faq-length">É melhor uma frase de 12 ou de 24 palavras?</h3>
+    <p>Uma frase de 12 palavras totalmente aleatória (128 bits) já está fora do alcance da força bruta. 24 palavras (256 bits) dão uma grande margem de segurança e são o que muitas carteiras de hardware criam. Um poema do Seed Poet é um pouco mais fraco do que uma frase totalmente aleatória do mesmo tamanho, porque precisa rimar, então use 24 palavras para valores reais (<a href="{{.Base}}{{.Root}}/about#privacy">qual a força dele</a>).</p>
+    <h3 id="faq-forget">E se eu esquecer uma palavra?</h3>
+    <p>Se você ainda sabe as outras palavras e onde fica a que falta, ferramentas de recuperação testam as 2048 candidatas e as conferem com a soma de verificação e os seus endereços. Se a palavra esquecida for a última, a <a href="{{.Base}}/last-word">calculadora da última palavra</a> (em inglês) reduz a busca a 128 candidatas para 12 palavras ou 8 para 24. Várias palavras esquecidas costumam significar que os fundos se perderam, e é por isso que a cópia escrita importa.</p>
+    <h3 id="faq-passphrase">Devo decorar a senha também?</h3>
+    <p>Se você usa uma senha BIP39, a memória é um bom lugar para ela, mas dê a ela um backup próprio que os seus herdeiros consigam encontrar. Veja <a href="#passphrase">escreva as palavras, lembre a senha</a>.</p>
+    <h3 id="faq-metal">Como guardo a cópia escrita?</h3>
+    <p>Em papel num lugar seguro, ou gravada em metal para valores altos, porque o metal resiste ao fogo e à água. Muitas placas de metal guardam só as quatro primeiras letras de cada palavra: elas são únicas na lista, e a <a href="{{.Base}}/wordlist#metal">lista de palavras BIP39</a> marca o código de 4 letras de cada palavra.</p>
+  </div>
 
   <h2 id="checklist">Checklist</h2>
   <ul>
