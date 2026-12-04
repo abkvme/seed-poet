@@ -59,6 +59,7 @@ type Page struct {
 	Version       string
 	JSONLD        template.JS
 	InSitemap     bool
+	Modified      string // YYYY-MM-DD content change date, sitemap <lastmod> (see modified.go)
 	Wordlist      *Wordlist
 	Key           string // English path of the page (nav highlighting); defaults to Path
 	Lang          string // <html lang>
@@ -286,6 +287,9 @@ func Pages() []Page {
 	}
 	for _, tp := range translatedPages {
 		pages = append(pages, tp.localized()...)
+	}
+	for i := range pages {
+		pages[i].Modified = pageModified[pages[i].Path].Date
 	}
 	return pages
 }

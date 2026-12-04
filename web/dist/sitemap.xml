@@ -2,71 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://seedpoet.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-03</lastmod>
   </url>
   <url>
     <loc>https://seedpoet.com/wordlist</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://seedpoet.com/last-word</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://seedpoet.com/about</loc>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://seedpoet.com/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seedpoet.com/about"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://seedpoet.com/es/about"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://seedpoet.com/pt/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://seedpoet.com/es/about</loc>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://seedpoet.com/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seedpoet.com/about"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://seedpoet.com/es/about"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://seedpoet.com/pt/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://seedpoet.com/pt/about</loc>
+    <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://seedpoet.com/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seedpoet.com/about"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://seedpoet.com/es/about"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://seedpoet.com/pt/about"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://seedpoet.com/guide/memorize-seed-phrase</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://seedpoet.com/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seedpoet.com/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://seedpoet.com/es/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://seedpoet.com/pt/guide/memorize-seed-phrase"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://seedpoet.com/es/guide/memorize-seed-phrase</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://seedpoet.com/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seedpoet.com/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://seedpoet.com/es/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://seedpoet.com/pt/guide/memorize-seed-phrase"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://seedpoet.com/pt/guide/memorize-seed-phrase</loc>
+    <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://seedpoet.com/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://seedpoet.com/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://seedpoet.com/es/guide/memorize-seed-phrase"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://seedpoet.com/pt/guide/memorize-seed-phrase"/>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>

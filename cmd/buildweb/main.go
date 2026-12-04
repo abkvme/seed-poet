@@ -249,18 +249,17 @@ func sitemapXML(pages []web.Page) []byte {
 	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" +
 		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n")
 	for _, p := range pages {
-		pri := "0.8"
-		if strings.HasSuffix(p.URL, "/") {
-			pri = "1.0"
+		if p.Modified == "" {
+			log.Fatalf("sitemap: %s has no modified date in web/modified.go", p.Path)
 		}
-		fmt.Fprintf(&b, "  <url>\n    <loc>%s</loc>\n", p.URL)
+		fmt.Fprintf(&b, "  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n", p.URL, p.Modified)
 		for _, a := range p.Alternates {
 			fmt.Fprintf(&b, "    <xhtml:link rel=\"alternate\" hreflang=\"%s\" href=\"%s\"/>\n", a.Lang, a.URL)
 			if a.Lang == "en" {
 				fmt.Fprintf(&b, "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"%s\"/>\n", a.URL)
 			}
 		}
-		fmt.Fprintf(&b, "    <changefreq>monthly</changefreq>\n    <priority>%s</priority>\n  </url>\n", pri)
+		b.WriteString("  </url>\n")
 	}
 	b.WriteString("</urlset>\n")
 	return []byte(b.String())
