@@ -68,6 +68,21 @@ func ExampleValidate() {
 	// false
 }
 
+// FinalWords lists every valid last word for 11 words picked by hand (dice,
+// cards): 128 candidates for a 12-word phrase. Pick one of them at random.
+func ExampleFinalWords() {
+	eleven := strings.Fields("abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon")
+	last, err := seedpoet.FinalWords(eleven)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(len(last), "valid last words:", strings.Join(last[:4], " "), "...")
+	fmt.Println("valid BIP39:", seedpoet.Validate(append(eleven, last[0])) == nil)
+	// Output:
+	// 128 valid last words: about actual age alpha ...
+	// valid BIP39: true
+}
+
 // Wordlist returns a copy of the official BIP39 English list, in order.
 func ExampleWordlist() {
 	list := seedpoet.Wordlist()

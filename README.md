@@ -51,6 +51,16 @@ Not for Monero, which uses its own 25-word seed format.
 - **No JavaScript?** The server can write a poem instead: shown once, never stored or logged.
 - **Two identical libraries**: Go and dependency-free JavaScript produce exactly the same poem from the same random bytes.
 
+### More tools on seedpoet.com
+
+- **[BIP39 wordlist](https://seedpoet.com/wordlist)**: all 2048 words numbered, with the 4-letter codes used on
+  metal backup plates and the 11-bit binary of each word, a find box, browse by rhyme, txt/JSON/CSV downloads and
+  a printable page.
+- **[Last word calculator](https://seedpoet.com/last-word)**: type 11 or 23 words you picked yourself (dice, cards)
+  and get every valid checksum word. Runs offline in the browser, nothing is sent.
+- **[How to memorize a seed phrase](https://seedpoet.com/guide/memorize-seed-phrase)**: a short guide to learning
+  your poem by heart and checking it, without replacing the written backup.
+
 ## How strong is a poem seed?
 
 Rhymes and grammar limit which words can go where, so a poem holds a little less randomness than a fully random
@@ -93,6 +103,9 @@ if err != nil { ... }
 fmt.Println(poem.Format())         // 8 rhyming lines
 words := poem.Words()              // the 24-word mnemonic
 err = seedpoet.Validate(words)     // BIP39 checksum check
+
+// Picked 11 (or 23) words by hand? List every valid last word, then choose one at random.
+last, err := seedpoet.FinalWords(eleven) // 128 words for 12, 8 for 24
 ```
 
 ### JavaScript library (browser and Node.js, no dependencies)
@@ -111,6 +124,9 @@ const SeedPoet = require('seedpoet');
 const poem = SeedPoet.generate(24);           // crypto.getRandomValues
 console.log(poem.format());
 console.log(SeedPoet.validateWords(poem.words())); // null = valid BIP39
+
+// Every valid last word for 11 (or 23) hand-picked words: {words: [...]} or {error: '...'}
+const { words: last } = SeedPoet.finalWords(SeedPoet.data, eleven);
 ```
 
 Or one script tag from jsDelivr (for a wallet seed, prefer a pinned version with `integrity=` or a copy you host):
