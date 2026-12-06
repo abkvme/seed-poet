@@ -12,7 +12,7 @@ import (
 
 // UI holds the strings of the shared header and footer.
 type UI struct {
-	Skip, Generator, About, Wordlist, Privacy, WordlistLong, Memorizing, Source, Offline, Credit, Language string
+	Skip, Generator, About, Wordlist, Privacy, WordlistLong, LastWord, Memorizing, Source, Offline, Credit, Language string
 }
 
 // Alt is one language version of a page.
@@ -33,7 +33,7 @@ type language struct {
 
 var english = language{Code: "en", HTML: "en", Locale: "en_US", Name: "English", UI: UI{
 	Skip: "Skip to content", Generator: "Generator", About: "About", Wordlist: "Wordlist",
-	Privacy: "Privacy", WordlistLong: "BIP39 word list", Memorizing: "Memorizing", Source: "Source code",
+	Privacy: "Privacy", WordlistLong: "BIP39 word list", LastWord: "Last word", Memorizing: "Memorizing", Source: "Source code",
 	Offline: "Offline version", Credit: "Developed by", Language: "Language",
 }}
 
@@ -41,12 +41,12 @@ var english = language{Code: "en", HTML: "en", Locale: "en_US", Name: "English",
 var translations = []language{
 	{Code: "es", HTML: "es", Locale: "es_ES", Name: "Español", UI: UI{
 		Skip: "Saltar al contenido", Generator: "Generador", About: "Acerca de", Wordlist: "Lista de palabras",
-		Privacy: "Privacidad", WordlistLong: "Lista de palabras BIP39", Memorizing: "Memorizar", Source: "Código fuente",
+		Privacy: "Privacidad", WordlistLong: "Lista de palabras BIP39", LastWord: "Última palabra", Memorizing: "Memorizar", Source: "Código fuente",
 		Offline: "Versión sin conexión", Credit: "Desarrollado por", Language: "Idioma",
 	}},
 	{Code: "pt", HTML: "pt-BR", Locale: "pt_BR", Name: "Português", UI: UI{
 		Skip: "Pular para o conteúdo", Generator: "Gerador", About: "Sobre", Wordlist: "Lista de palavras",
-		Privacy: "Privacidade", WordlistLong: "Lista de palavras BIP39", Memorizing: "Memorizar", Source: "Código-fonte",
+		Privacy: "Privacidade", WordlistLong: "Lista de palavras BIP39", LastWord: "Última palavra", Memorizing: "Memorizar", Source: "Código-fonte",
 		Offline: "Versão offline", Credit: "Desenvolvido por", Language: "Idioma",
 	}},
 }

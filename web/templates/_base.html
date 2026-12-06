@@ -60,6 +60,7 @@
   <nav aria-label="Footer">
     <a href="{{.Base}}{{.Root}}/about#privacy">{{.UI.Privacy}}</a>
     <a href="{{.Base}}/wordlist">{{.UI.WordlistLong}}</a>
+    <a href="{{.Base}}/last-word"{{if eq .Key "/last-word"}} aria-current="page"{{end}}>{{.UI.LastWord}}</a>
     <a href="{{.Base}}{{.Root}}/guide/memorize-seed-phrase">{{.UI.Memorizing}}</a>
     <a href="https://github.com/abkvme/seed-poet" rel="noopener">{{.UI.Source}}</a>
     {{if not .Offline}}<a href="/seedpoet-offline.html" download>{{.UI.Offline}}</a>
