@@ -415,7 +415,7 @@
   }
 
   return {
-    version: '2.7.3',
+    version: '2.8.0',
     createGenerator: createGenerator,
     normalizeData: normalizeData,
     cryptoRNG: cryptoRNG,
