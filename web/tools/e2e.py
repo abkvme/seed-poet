@@ -411,6 +411,10 @@ def browser_suite(bt, tmp):
     # SP-40: what-is section, common questions, Article + BreadcrumbList JSON-LD that parses.
     check(pg.locator("main h2#what").count() == 1 and pg.locator("main h2#faq").count() == 1
           and pg.locator("main .faq h3").count() >= 4, f"{name}: guide has what-is and common questions")
+    # SP-47: backup-test section links the word list and the last-word page; no input on the guide.
+    check(pg.locator("main h2#test").count() == 1 and pg.locator("main #faq-check").count() == 1
+          and pg.locator("main ol a[href='/wordlist']").count() >= 1 and pg.locator("main ol a[href='/last-word']").count() >= 1
+          and pg.locator("main input, main textarea").count() == 0, f"{name}: guide has the backup-test section, no input")
     ld = json.loads(pg.eval_on_selector("script[type='application/ld+json']", "e => e.textContent"))
     ld_types = {n.get("@type") for n in ld.get("@graph", [])}
     art = next((n for n in ld.get("@graph", []) if n.get("@type") == "Article"), {})

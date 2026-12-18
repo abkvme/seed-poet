@@ -8,7 +8,7 @@ const guideMemorizeDesc = "Should you memorize your seed phrase? How to learn a 
 	"by heart, and why memory is a second copy, never the only backup."
 
 // guideMemorizeModified is the Article dateModified: bump it on every content change.
-const guideMemorizeModified = "2026-12-04"
+const guideMemorizeModified = "2026-12-18"
 
 func guideMemorizeLD(lang, path string, t pageText) template.JS {
 	return ld(map[string]any{

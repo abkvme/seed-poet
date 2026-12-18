@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="/assets/site.d70296e306.css" integrity="sha384-C1AGEqICd2NdZ3zOJtNFxQEEKNuwvhWZAQNclbxVq5ppwYj4um7AP&#43;oQ7ghnsisO">
 <link rel="author" href="/about">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://seedpoet.com/es/guide/memorize-seed-phrase#article","@type":"Article","about":{"@id":"https://seedpoet.com/#app"},"author":{"@id":"https://oxisoft.io/#organization"},"dateModified":"2026-12-04","datePublished":"2026-11-19","description":"¿Conviene memorizar tu frase semilla? Cómo aprender de memoria una frase mnemónica de 12 o 24 palabras, y por qué la memoria es una segunda copia.","headline":"Cómo memorizar una frase semilla, y cuándo no hacerlo","image":"https://seedpoet.com/og.png","inLanguage":"es","isPartOf":{"@id":"https://seedpoet.com/#website"},"mainEntityOfPage":"https://seedpoet.com/es/guide/memorize-seed-phrase","publisher":{"@id":"https://oxisoft.io/#organization"},"url":"https://seedpoet.com/es/guide/memorize-seed-phrase"},{"@id":"https://oxisoft.io/#organization","@type":"Organization","name":"OxiSoft","url":"https://oxisoft.io"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://seedpoet.com/","name":"Seed Poet","position":1},{"@type":"ListItem","item":"https://seedpoet.com/es/guide/memorize-seed-phrase","name":"Memorizar una frase semilla","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://seedpoet.com/es/guide/memorize-seed-phrase#article","@type":"Article","about":{"@id":"https://seedpoet.com/#app"},"author":{"@id":"https://oxisoft.io/#organization"},"dateModified":"2026-12-18","datePublished":"2026-11-19","description":"¿Conviene memorizar tu frase semilla? Cómo aprender de memoria una frase mnemónica de 12 o 24 palabras, y por qué la memoria es una segunda copia.","headline":"Cómo memorizar una frase semilla, y cuándo no hacerlo","image":"https://seedpoet.com/og.png","inLanguage":"es","isPartOf":{"@id":"https://seedpoet.com/#website"},"mainEntityOfPage":"https://seedpoet.com/es/guide/memorize-seed-phrase","publisher":{"@id":"https://oxisoft.io/#organization"},"url":"https://seedpoet.com/es/guide/memorize-seed-phrase"},{"@id":"https://oxisoft.io/#organization","@type":"Organization","name":"OxiSoft","url":"https://oxisoft.io"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://seedpoet.com/","name":"Seed Poet","position":1},{"@type":"ListItem","item":"https://seedpoet.com/es/guide/memorize-seed-phrase","name":"Memorizar una frase semilla","position":2}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -86,6 +86,16 @@
     <li><strong>Nunca la ensayes en un dispositivo.</strong> No escribas la frase en notas, chats, gestores de contraseñas ni apps de tarjetas que se sincronizan. Ensáyala de cabeza o en un papel que luego destruyas.</li>
   </ol>
 
+  <h2 id="test">Cómo probar la copia de tu frase semilla</h2>
+  <p>Una copia que nunca has probado es una esperanza, no una copia de seguridad. Prueba la copia escrita una vez, justo después de hacerla y antes de enviar dinero real a la cartera, y otra vez cada vez que la reescribas o la cambies de sitio. Solo de formas seguras:</p>
+  <ol>
+    <li><strong>Revisa cada palabra.</strong> Cada palabra debe estar en la <a href="/wordlist">lista de palabras BIP39</a> (en inglés), escrita exactamente, en el orden correcto y con su número. Las cuatro primeras letras de cada palabra son únicas en la lista, así que un final borroso aún se puede leer. Lo más seguro es comparar con una copia impresa de la lista.</li>
+    <li><strong>Deja que la suma de verificación encuentre errores.</strong> La última palabra lleva una suma de verificación de todas las demás, así que una cartera rechaza la mayoría de las frases con una palabra equivocada o cambiada de sitio: unas 15 de cada 16 con 12 palabras, 255 de cada 256 con 24 (<a href="/last-word">cómo funciona la última palabra</a>, en inglés). Una frase que la cartera acepta aún puede estar mal, y por eso importa el paso siguiente.</li>
+    <li><strong>Haz una restauración de prueba.</strong> Restaura la frase desde tu copia escrita en el mismo tipo de cartera en un dispositivo borrado o sin conexión, o en una segunda cartera de hardware, y compara la primera dirección de recepción con la que muestra tu cartera. Misma dirección: la copia funciona. Muchas carteras de hardware también traen una comprobación de la copia que hace esto en el propio dispositivo.</li>
+    <li><strong>Prueba también la contraseña.</strong> Si usas una contraseña BIP39, un error al escribirla abre otra cartera, vacía, sin ningún aviso, así que compara la dirección también con la contraseña.</li>
+  </ol>
+  <p><strong>Nunca</strong> escribas una frase semilla real en una web, un "comprobador de semillas" en línea, un chat o un asistente de IA, y nunca le hagas una foto: quien vea las palabras puede llevarse los fondos. Seed Poet nunca te pide tu frase.</p>
+
   <h2 id="when-not">Cuándo no confiar en la memoria</h2>
   <p>Este es el punto de vista contrario, y en gran parte tiene razón:</p>
   <ul>
@@ -109,6 +119,8 @@
     <p>Una frase de 12 palabras totalmente aleatoria (128 bits) ya está fuera del alcance de la fuerza bruta. 24 palabras (256 bits) añaden un amplio margen de seguridad y son lo que crean muchas carteras de hardware. Un poema de Seed Poet es un poco más débil que una frase totalmente aleatoria de la misma longitud, porque tiene que rimar, así que usa 24 palabras para un valor real (<a href="/es/about#privacy">qué tan segura es</a>).</p>
     <h3 id="faq-forget">¿Y si olvido una palabra?</h3>
     <p>Si todavía sabes las demás palabras y dónde va la que falta, hay herramientas de recuperación que prueban las 2048 candidatas y las comprueban con la suma de verificación y tus direcciones. Si la palabra olvidada es la última, la <a href="/last-word">calculadora de la última palabra</a> (en inglés) la reduce a 128 candidatas para 12 palabras u 8 para 24. Varias palabras olvidadas suelen significar que los fondos se han perdido, y por eso importa la copia escrita.</p>
+    <h3 id="faq-check">¿Cómo compruebo que mi frase semilla es correcta?</h3>
+    <p>Compara cada palabra con la <a href="/wordlist">lista de palabras BIP39</a>, y luego restaura la frase en un dispositivo borrado o sin conexión y comprueba que muestra la misma primera dirección de recepción que tu cartera. Nunca la pegues en un comprobador en línea. Mira <a href="#test">cómo probar la copia de tu frase semilla</a>.</p>
     <h3 id="faq-passphrase">¿Debo memorizar también la contraseña?</h3>
     <p>Si usas una contraseña BIP39, la memoria es un buen lugar para ella, pero dale su propia copia de seguridad que tus herederos puedan encontrar. Mira <a href="#passphrase">escribe las palabras, recuerda la contraseña</a>.</p>
     <h3 id="faq-metal">¿Cómo guardo la copia escrita?</h3>
@@ -120,6 +132,7 @@
     <li>Palabras generadas con aleatoriedad real, nunca elegidas por ti.</li>
     <li>Al menos una copia escrita, guardada en un lugar seguro; en metal para cantidades grandes.</li>
     <li>La frase nunca escrita en un dispositivo que se sincroniza ni fotografiada.</li>
+    <li>La copia escrita probada con una restauración antes de guardar fondos reales.</li>
     <li>La memoria, si la usas, repasada con regularidad y comprobada con la copia.</li>
     <li>Alguien de confianza sabe cómo encontrar la copia si tú no puedes.</li>
   </ul>

@@ -68,6 +68,7 @@ func TestGuideSectionsAndStructuredData(t *testing.T) {
 			t.Errorf("%s: Article misses dates or author/publisher: %v", file, art)
 		}
 	}
+	testBackupSection(t)
 	for _, file := range []string{"dist/wordlist.html", "dist/last-word.html"} {
 		b, err := os.ReadFile(file)
 		if err != nil {
@@ -79,6 +80,50 @@ func TestGuideSectionsAndStructuredData(t *testing.T) {
 		}
 		if !strings.Contains(main, `href="/guide/memorize-seed-phrase"`) {
 			t.Errorf("%s: no in-body link to the guide", file)
+		}
+	}
+}
+
+var testSection = regexp.MustCompile(`(?s)<h2 id="test">(.*?)<h2 `)
+
+// SP-47: "How to test your seed phrase backup" in every language: own heading,
+// links to the word list and the last-word page inside the section, a FAQ entry
+// pointing at it, the never-type-it-online warning, and no input on the page.
+func testBackupSection(t *testing.T) {
+	t.Helper()
+	heads := map[string]string{
+		"dist/guide/memorize-seed-phrase.html":    "How to test your seed phrase backup",
+		"dist/es/guide/memorize-seed-phrase.html": "Cómo probar la copia de tu frase semilla",
+		"dist/pt/guide/memorize-seed-phrase.html": "Como testar o backup da sua frase-semente",
+	}
+	for file, head := range heads {
+		b, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		html := string(b)
+		m := testSection.FindStringSubmatch(html)
+		if m == nil {
+			t.Errorf("%s: no backup-test section (run go run ./cmd/buildweb)", file)
+			continue
+		}
+		sec := m[1]
+		if !strings.HasPrefix(sec, head+"</h2>") {
+			t.Errorf("%s: backup-test heading is not %q", file, head)
+		}
+		for _, want := range []string{`href="/wordlist"`, `href="/last-word"`} {
+			if !strings.Contains(sec, want) {
+				t.Errorf("%s: backup-test section lacks %s", file, want)
+			}
+		}
+		if !strings.Contains(sec, "<strong>Never</strong>") && !strings.Contains(sec, "<strong>Nunca</strong>") {
+			t.Errorf("%s: backup-test section lacks the never-type-it-online warning", file)
+		}
+		if !strings.Contains(html, `id="faq-check"`) || !strings.Contains(html, `href="#test"`) {
+			t.Errorf("%s: no FAQ entry pointing at the backup-test section", file)
+		}
+		if strings.Contains(html, "<input") || strings.Contains(html, "<textarea") {
+			t.Errorf("%s: the guide must not have an input field", file)
 		}
 	}
 }

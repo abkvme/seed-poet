@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="/assets/site.d70296e306.css" integrity="sha384-C1AGEqICd2NdZ3zOJtNFxQEEKNuwvhWZAQNclbxVq5ppwYj4um7AP&#43;oQ7ghnsisO">
 <link rel="author" href="/about">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://seedpoet.com/guide/memorize-seed-phrase#article","@type":"Article","about":{"@id":"https://seedpoet.com/#app"},"author":{"@id":"https://oxisoft.io/#organization"},"dateModified":"2026-12-04","datePublished":"2026-11-19","description":"Should you memorize your seed phrase? How to learn a 12 or 24-word mnemonic phrase by heart, and why memory is a second copy, never the only backup.","headline":"How to memorize a seed phrase, and when not to","image":"https://seedpoet.com/og.png","inLanguage":"en","isPartOf":{"@id":"https://seedpoet.com/#website"},"mainEntityOfPage":"https://seedpoet.com/guide/memorize-seed-phrase","publisher":{"@id":"https://oxisoft.io/#organization"},"url":"https://seedpoet.com/guide/memorize-seed-phrase"},{"@id":"https://oxisoft.io/#organization","@type":"Organization","name":"OxiSoft","url":"https://oxisoft.io"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://seedpoet.com/","name":"Seed Poet","position":1},{"@type":"ListItem","item":"https://seedpoet.com/guide/memorize-seed-phrase","name":"Memorize a seed phrase","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://seedpoet.com/guide/memorize-seed-phrase#article","@type":"Article","about":{"@id":"https://seedpoet.com/#app"},"author":{"@id":"https://oxisoft.io/#organization"},"dateModified":"2026-12-18","datePublished":"2026-11-19","description":"Should you memorize your seed phrase? How to learn a 12 or 24-word mnemonic phrase by heart, and why memory is a second copy, never the only backup.","headline":"How to memorize a seed phrase, and when not to","image":"https://seedpoet.com/og.png","inLanguage":"en","isPartOf":{"@id":"https://seedpoet.com/#website"},"mainEntityOfPage":"https://seedpoet.com/guide/memorize-seed-phrase","publisher":{"@id":"https://oxisoft.io/#organization"},"url":"https://seedpoet.com/guide/memorize-seed-phrase"},{"@id":"https://oxisoft.io/#organization","@type":"Organization","name":"OxiSoft","url":"https://oxisoft.io"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://seedpoet.com/","name":"Seed Poet","position":1},{"@type":"ListItem","item":"https://seedpoet.com/guide/memorize-seed-phrase","name":"Memorize a seed phrase","position":2}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -86,6 +86,16 @@
     <li><strong>Never rehearse on a device.</strong> Do not type the phrase into notes, chats, password managers or flashcard apps that sync. Rehearse in your head or on paper you destroy.</li>
   </ol>
 
+  <h2 id="test">How to test your seed phrase backup</h2>
+  <p>A backup you never tested is a hope, not a backup. Test the written copy once, right after you make it and before you send real money to the wallet, and again whenever you rewrite or move it. Safe ways only:</p>
+  <ol>
+    <li><strong>Check every word.</strong> Each word must be on the <a href="/wordlist">BIP39 word list</a>, spelled exactly, in the right order and with its number. The first four letters of every word are unique on the list, so a smudged ending can still be read. A printed copy of the list is the safest way to compare.</li>
+    <li><strong>Let the checksum catch mistakes.</strong> The last word carries a checksum over all the others, so a wallet rejects most phrases with a wrong or swapped word: about 15 in 16 for 12 words, 255 in 256 for 24 (<a href="/last-word">how the last word works</a>). A phrase the wallet accepts can still be wrong, which is why the next step matters.</li>
+    <li><strong>Do a test restore.</strong> Restore the phrase from your written copy into the same kind of wallet on a wiped or offline device, or a second hardware wallet, and compare the first receive address with the one your wallet shows. Same address: the backup works. Many hardware wallets also have a built-in backup check that does this on the device itself.</li>
+    <li><strong>Test the passphrase too.</strong> If you use a BIP39 passphrase, a typo opens a different, empty wallet without any error, so compare the address with the passphrase as well.</li>
+  </ol>
+  <p><strong>Never</strong> type a real seed phrase into a website, an online "seed checker", a chat or an AI assistant, and never photograph it: anyone who sees the words can take the funds. Seed Poet never asks for your phrase.</p>
+
   <h2 id="when-not">When not to rely on memory</h2>
   <p>Here is the counter-view, and it is mostly right:</p>
   <ul>
@@ -109,6 +119,8 @@
     <p>A fully random 12-word phrase (128 bits) is already out of reach of brute force. 24 words (256 bits) add a wide safety margin and are what many hardware wallets create. A Seed Poet poem is a little weaker than a fully random phrase of the same length, because it must rhyme, so use 24 words for real value (<a href="/about#privacy">how strong it is</a>).</p>
     <h3 id="faq-forget">What if I forget one word?</h3>
     <p>If you still know the other words and where the missing one goes, recovery tools can try all 2048 candidates and check them against the checksum and your addresses. If the forgotten word is the last one, the <a href="/last-word">last word calculator</a> narrows it to 128 candidates for 12 words or 8 for 24 words. Several forgotten words usually mean the funds are lost, which is why the written copy matters.</p>
+    <h3 id="faq-check">How do I check my seed phrase is correct?</h3>
+    <p>Compare every word against the <a href="/wordlist">BIP39 word list</a>, then restore the phrase on a wiped or offline device and check that it shows the same first receive address as your wallet. Never paste it into an online checker. See <a href="#test">how to test your seed phrase backup</a>.</p>
     <h3 id="faq-passphrase">Should I memorize the passphrase too?</h3>
     <p>If you use a BIP39 passphrase, memory is a natural place for it, but give it its own backup that your heirs can find. See <a href="#passphrase">write the words, remember the passphrase</a>.</p>
     <h3 id="faq-metal">How do I store the written copy?</h3>
@@ -120,6 +132,7 @@
     <li>Words generated by real randomness, never chosen by you.</li>
     <li>At least one written copy, stored safely; metal for large amounts.</li>
     <li>Phrase never typed into a synced device or taken in a photo.</li>
+    <li>Written copy tested with a restore before real funds go in.</li>
     <li>Memory, if you use it, refreshed on a schedule and checked against the copy.</li>
     <li>Someone you trust knows how to find the backup if you cannot.</li>
   </ul>
